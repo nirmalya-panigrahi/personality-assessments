@@ -1,0 +1,6 @@
+{
+  "name": "Hogan Personality Assessment",
+  "description": "An interactive psychometric simulation of the Hogan Assessments (HPI, HDS, MVPI), NEO-PI-3, HEXACO-PI-R, Saville Wave, 16PF, CPI, OPQ32, Birkman, Facet5, Enneagram (Corporate), and Belbin Team Roles. Features keyboard acceleration, continuous pixel-sliders, point-pool allocation, cognitive latency analytics, and career archetype reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
