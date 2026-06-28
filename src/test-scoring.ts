@@ -139,4 +139,25 @@ assert(belbinReport.scaleResults.length === 8, "Belbin should have exactly 8 sca
 assert(belbinReport.careerArchetype !== undefined, "Belbin should resolve a career archetype");
 console.log(`Resolved Belbin Archetype: ${belbinReport.careerArchetype}`);
 
+// 11. Test MBTI Scoring
+import { MBTI_STATEMENTS } from './mbtiStatements';
+assert(MBTI_STATEMENTS.length === 16, "MBTI Statement Count should be exactly 16");
+const mbtiIds = new Set(MBTI_STATEMENTS.map(s => s.id));
+assert(mbtiIds.size === 16, "MBTI Statement IDs should be unique");
+
+// Let's answer with "Strongly Agree" (5) for all statements.
+// Given statement definitions, reverseScored will alternate and lead to balanced scores or clear leans.
+const mockMbtiResponses: UserResponse[] = MBTI_STATEMENTS.map(s => ({
+  statementId: s.id,
+  likertValue: 4, // Mostly Agree (4)
+  latencyMs: 1100,
+  timestamp: Date.now()
+}));
+
+const mbtiReport = calculateScores(mockMbtiResponses, 'MBTI');
+assert(mbtiReport.assessmentType === 'MBTI', "Report type should be MBTI");
+assert(mbtiReport.scaleResults.length === 4, "MBTI should have exactly 4 scale results");
+assert(mbtiReport.careerArchetype !== undefined, "MBTI should resolve a career archetype");
+console.log(`Resolved MBTI Archetype: ${mbtiReport.careerArchetype}`);
+
 console.log("\n🎉 ALL PROGRAMMATIC PSYCHOMETRIC ASSERTIONS PASSED PERFECTLY!");

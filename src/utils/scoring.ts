@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { HpiScale, HdsScale, MvpiScale, NeopiScale, HexacoScale, SavilleScale, Pf16Scale, CpiScale, HoganScale, AllScale, HpiStatement, UserResponse, ScaleResult, PerformanceMetrics, FullAssessmentReport, OpqScale, BirkmanScale, Facet5Scale, LuminaScale, EnneagramScale, BelbinScale } from '../types';
+import { HpiScale, HdsScale, MvpiScale, NeopiScale, HexacoScale, SavilleScale, Pf16Scale, CpiScale, HoganScale, AllScale, HpiStatement, UserResponse, ScaleResult, PerformanceMetrics, FullAssessmentReport, OpqScale, BirkmanScale, Facet5Scale, LuminaScale, EnneagramScale, BelbinScale, MbtiScale } from '../types';
 import { HPI_STATEMENTS } from '../statements';
 import { HDS_STATEMENTS } from '../hdsStatements';
 import { MVPI_STATEMENTS } from '../mvpiStatements';
@@ -18,6 +18,7 @@ import { FACET5_STATEMENTS } from '../facet5Statements';
 import { LUMINA_STATEMENTS } from '../luminaStatements';
 import { ENNEAGRAM_STATEMENTS } from '../enneagramStatements';
 import { BELBIN_STATEMENTS } from '../belbinStatements';
+import { MBTI_STATEMENTS } from '../mbtiStatements';
 
 // Narrative mapping for HPI scales based on low/moderate/high thresholds
 const HPI_SCALE_PROFILES: Record<HpiScale, {
@@ -1699,6 +1700,93 @@ export const BELBIN_SCALE_PROFILES: Record<BelbinScale, {
   }
 };
 
+export const MBTI_SCALE_PROFILES: Record<MbtiScale, {
+  low: { desc: string; strengths: string[]; challenges: string[]; impact: string };
+  moderate: { desc: string; strengths: string[]; challenges: string[]; impact: string };
+  high: { desc: string; strengths: string[]; challenges: string[]; impact: string };
+}> = {
+  [MbtiScale.EI]: {
+    low: {
+      desc: "Strong preference for Introversion (I). Recharges in quiet reflection, values deep focus, and processes thoughts internally.",
+      strengths: ["Deep, uninterrupted focus", "Careful, deliberate communication", "Exceptional active listening skills"],
+      challenges: ["May hesitate to share critical opinions in groups", "Can be perceived as aloof or hard to read"],
+      impact: "Superb for highly detailed research, specialized technical development, or any deep, isolated problem-solving role."
+    },
+    moderate: {
+      desc: "Balanced preference for both Extraversion and Introversion. Able to adapt easily to social/team settings while still valuing deep solo work.",
+      strengths: ["Highly versatile social style", "Balances collaboration with focused execution", "Adapts tone and presence to the situation"],
+      challenges: ["Can struggle with extreme social overstimulation or prolonged isolation"],
+      impact: "Excellent for cross-functional facilitation, project management, and relationship management roles."
+    },
+    high: {
+      desc: "Strong preference for Extraversion (E). Recharges in active social environments, enjoys immediate collaboration, and processes thoughts out loud.",
+      strengths: ["High enthusiasm and communicative energy", "Natural networker and team connector", "Quick to initiate interactions and voice ideas"],
+      challenges: ["Can overwhelm quiet experts in discussions", "May speak or act before fully thinking things through"],
+      impact: "Ideal for fast-paced outward-facing environments, client management, business development, and public relations."
+    }
+  },
+  [MbtiScale.SN]: {
+    low: {
+      desc: "Strong preference for Intuition (N). Focuses on abstract patterns, future possibilities, creative insights, and long-term vision.",
+      strengths: ["Visionary and highly imaginative thinking", "Reads between the lines to detect hidden connections", "Natural champion for innovative transformation"],
+      challenges: ["Can lose sight of immediate operational realities", "Might ignore critical, practical details"],
+      impact: "Crucial for strategic long-term planning, product research, creative direction, and design advisory."
+    },
+    moderate: {
+      desc: "Balanced preference for Sensing and Intuition. Adept at seeing both the granular facts and the broader strategic picture.",
+      strengths: ["Connects daily details to overarching goals", "Balances creative theories with concrete data", "Pragmatic problem solver"],
+      challenges: ["May experience tension when forced to choose between practical execution and conceptual design"],
+      impact: "Thrives in complex middle-management, product management, and systems consulting roles."
+    },
+    high: {
+      desc: "Strong preference for Sensing (S). Focuses on concrete, real-world facts, immediate practical realities, and proven procedures.",
+      strengths: ["Flawless attention to practical details", "Extremely realistic and grounded execution style", "Relies heavily on verifiable facts and proven experience"],
+      challenges: ["May resist new or unproven creative concepts", "Can struggle in highly ambiguous, abstract environments"],
+      impact: "Exceptional for operational delivery, quality control, accounting, project coordination, and logistics."
+    }
+  },
+  [MbtiScale.TF]: {
+    low: {
+      desc: "Strong preference for Feeling (F). Prioritizes team harmony, personal values, empathy, and the emotional impact of decisions on others.",
+      strengths: ["Creates high psychological safety and trust", "Highly empathetic and emotionally intelligent", "Excellent active listener and mediator"],
+      challenges: ["May compromise operational efficiency for interpersonal harmony", "Avoids constructive, necessary confrontations"],
+      impact: "Essential for human resource management, team health consulting, customer success, and partner success."
+    },
+    moderate: {
+      desc: "Balanced preference for Thinking and Feeling. Balances objective analytical logic with deep personal empathy.",
+      strengths: ["Makes decisions that are logically sound and human-centric", "Highly empathetic yet firmly objective", "Pragmatic mediator"],
+      challenges: ["Can feel torn under heavy pressure when logical constraints hurt team morale"],
+      impact: "Outstanding for cross-functional engineering leads, operations directors, and scrum masters."
+    },
+    high: {
+      desc: "Strong preference for Thinking (T). Prioritizes objective logical analysis, cold consistency, and factual integrity.",
+      strengths: ["Clear, unemotional analytical reasoning", "Unbiased decision-making based on pure logic", "Superb at identifying system bottlenecks and flaws"],
+      challenges: ["Can be perceived as blunt, cold, or insensitive", "Might overlook human-centric factors in decision frameworks"],
+      impact: "Critical for risk assessment, compliance, financial analysis, investment reviews, and complex system auditing."
+    }
+  },
+  [MbtiScale.JP]: {
+    low: {
+      desc: "Strong preference for Perceiving (P). Favors flexible, open-ended environments, spontaneity, and adaptable schedules.",
+      strengths: ["Highly adaptable to sudden changes or crises", "Enjoys organic, open-ended exploration", "Spontaneous and creative under pressure"],
+      challenges: ["Can struggle with structured routines or early deadlines", "Prone to procrastination or leaving issues unresolved"],
+      impact: "Excellent for rapid-prototyping, highly dynamic fields, creative startup environments, or crisis response."
+    },
+    moderate: {
+      desc: "Balanced preference for Judging and Perceiving. Appreciates structural guidelines but stays highly flexible to change.",
+      strengths: ["Reliable planner who can pivot on demand", "Organized yet comfortable with ambiguity", "Practical and adaptable"],
+      challenges: ["May feel frustrated in extreme chaos or overly rigid corporate environments"],
+      impact: "Highly suited for product consultants, agile program managers, and general business operators."
+    },
+    high: {
+      desc: "Strong preference for Judging (J). Favors structure, detailed timelines, checklists, and prompt closure of goals.",
+      strengths: ["Highly organized and goal-driven execution", "Drafts pristine operational plans and meets deadlines", "Brings absolute order, clarity, and closure to projects"],
+      challenges: ["Can feel highly anxious or rigid when plans are disrupted", "May rush decisions to seek premature closure"],
+      impact: "Ideal for PMO directors, engineering launch coordinators, logistics planning, and operational command."
+    }
+  }
+};
+
 // Map consistent check items for HDS Coherence
 const HDS_COHERENCE_PAIRS = [
   { id1: 1, id2: 11, samePolarity: false },   // Exc: gets easily frustrated vs patient/consistent
@@ -1714,7 +1802,7 @@ const HDS_COHERENCE_PAIRS = [
   { id1: 153, id2: 156, samePolarity: false }  // Dut: obtain supervisor approval vs comfortable deciding on own
 ];
 
-export function calculateScores(responses: UserResponse[], assessmentType: 'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM' | 'BELBIN' = 'HPI'): FullAssessmentReport {
+export function calculateScores(responses: UserResponse[], assessmentType: 'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM' | 'BELBIN' | 'MBTI' = 'HPI'): FullAssessmentReport {
   const isHpi = assessmentType === 'HPI';
   const isHds = assessmentType === 'HDS';
   const isMvpi = assessmentType === 'MVPI';
@@ -1729,6 +1817,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
   const isLumina = assessmentType === 'LUMINA';
   const isEnneagram = assessmentType === 'ENNEAGRAM';
   const isBelbin = assessmentType === 'BELBIN';
+  const isMbti = assessmentType === 'MBTI';
 
   let statements: any[];
   let scales: string[];
@@ -1800,10 +1889,15 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
     scales = Object.values(EnneagramScale);
     profiles = ENNEAGRAM_SCALE_PROFILES;
     coherencePairs = [];
-  } else {
+  } else if (isBelbin) {
     statements = [];
     scales = Object.values(BelbinScale);
     profiles = BELBIN_SCALE_PROFILES;
+    coherencePairs = [];
+  } else {
+    statements = MBTI_STATEMENTS;
+    scales = Object.values(MbtiScale);
+    profiles = MBTI_SCALE_PROFILES;
     coherencePairs = [];
   }
 
@@ -1828,7 +1922,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
 
   // Process answers
   statements.forEach(statement => {
-    if (isNeopi || isHexaco || isSaville || isPf16 || isEnneagram) {
+    if (isNeopi || isHexaco || isSaville || isPf16 || isEnneagram || isMbti) {
       const likertValue = responseLikertMap.get(statement.id);
       if (likertValue === undefined) return; // Answer missing
 
@@ -2094,9 +2188,9 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
   // Careless probability check
   const ultraFastCount = responses.filter(r => r.latencyMs < 500).length;
   let carelessProbability: 'Low' | 'Moderate' | 'High' = 'Low';
-  if (isNeopi || isHexaco || isSaville || isPf16 || isEnneagram) {
-    const limitHigh = isNeopi ? 50 : (isHexaco ? 10 : (isSaville ? 4 : (isEnneagram ? 9 : 4)));
-    const limitMod = isNeopi ? 20 : (isHexaco ? 4 : (isSaville ? 2 : (isEnneagram ? 3 : 2)));
+  if (isNeopi || isHexaco || isSaville || isPf16 || isEnneagram || isMbti) {
+    const limitHigh = isNeopi ? 50 : (isHexaco ? 10 : (isSaville ? 4 : (isEnneagram ? 9 : (isMbti ? 8 : 4))));
+    const limitMod = isNeopi ? 20 : (isHexaco ? 4 : (isSaville ? 2 : (isEnneagram ? 3 : (isMbti ? 3 : 2))));
     if (ultraFastCount > limitHigh || avgLatency < 650) carelessProbability = 'High';
     else if (ultraFastCount > limitMod || avgLatency < 1000) carelessProbability = 'Moderate';
   } else {
@@ -2792,6 +2886,106 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
       careerDescription = 'Demonstrates a balanced profile across the team role spectrum, showing steady-state leadership and team-role adaptability.';
       recommendedRoles = ['Team Coordinator', 'Project Supervisor', 'General Business Partner'];
     }
+  } else if (isMbti) {
+    const eiVal = scalePercentMap.get(MbtiScale.EI) || 50;
+    const snVal = scalePercentMap.get(MbtiScale.SN) || 50;
+    const tfVal = scalePercentMap.get(MbtiScale.TF) || 50;
+    const jpVal = scalePercentMap.get(MbtiScale.JP) || 50;
+
+    const eOrI = eiVal > 50 ? 'E' : 'I';
+    const sOrN = snVal > 50 ? 'S' : 'N';
+    const tOrF = tfVal > 50 ? 'T' : 'F';
+    const jOrP = jpVal > 50 ? 'J' : 'P';
+
+    const mbtiType = `${eOrI}${sOrN}${tOrF}${jOrP}`;
+
+    const mbtiArchetypes: Record<string, { name: string; desc: string; roles: string[] }> = {
+      ISTJ: {
+        name: "The Systematic Inspector (ISTJ)",
+        desc: "Highly responsible, realistic, and systematic. You value order, procedural clarity, and factual integrity, excelling at implementing stable systems.",
+        roles: ["Operations Manager", "Systems Auditor", "Logistics Coordinator", "Financial Director"]
+      },
+      ISFJ: {
+        name: "The Devoted Protector (ISFJ)",
+        desc: "Warm, dedicated, and highly dependable. You thrive on supporting others, ensuring team alignment, and preserving organizational standards.",
+        roles: ["HR Specialist", "Customer Success Lead", "Office Administrator", "Employee Support Coach"]
+      },
+      INFJ: {
+        name: "The Insightful Visionary (INFJ)",
+        desc: "Idealistic, creative, and highly intuitive. Driven by deep inner values, you excel at understanding human potential and guiding strategic visions.",
+        roles: ["Strategic Planner", "Organizational Consultant", "Talent Developer", "Corporate Therapist"]
+      },
+      INTJ: {
+        name: "The Strategic Architect (INTJ)",
+        desc: "Ambitious, strategic, and highly analytical. You enjoy solving complex theoretical problems and building structured, long-term roadmaps.",
+        roles: ["Chief Technology Officer", "Systems Architect", "Lead Strategist", "Business Analyst"]
+      },
+      ISTP: {
+        name: "The Pragmatic Operator (ISTP)",
+        desc: "Observant, adaptable, and practical. You enjoy diagnostic problem-solving, hands-on experimentation, and finding efficient workarounds.",
+        roles: ["Technical Specialist", "Forensics Auditor", "Operations Analyst", "Crisis Engineer"]
+      },
+      ISFP: {
+        name: "The Harmonious Artisan (ISFP)",
+        desc: "Quiet, gentle, and highly observant. You value personal authenticity, aesthetic beauty, and working in quiet, non-bureaucratic environments.",
+        roles: ["Creative Specialist", "Visual Designer", "Brand Illustrator", "User Experience Researcher"]
+      },
+      INFP: {
+        name: "The Idealistic Catalyst (INFP)",
+        desc: "Empathetic, values-driven, and imaginative. You look for meaning and personal alignment in your work, acting as an advocate for growth.",
+        roles: ["Creative Writer", "Culture Consultant", "Internal Communications Manager", "UX Writer"]
+      },
+      INTP: {
+        name: "The Analytical Scholar (INTP)",
+        desc: "Logical, theoretical, and intensely curious. You excel at deconstructing complex models, designing architectures, and critiquing flaws.",
+        roles: ["Data Scientist", "Research Lead", "Systems Analyst", "Software Architect"]
+      },
+      ESTP: {
+        name: "The Dynamic Catalyst (ESTP)",
+        desc: "Action-oriented, energetic, and highly realistic. You excel at responding immediately to business emergencies and taking calculated risks.",
+        roles: ["Sales Director", "Crisis Consultant", "Launch Lead", "Field Operations Specialist"]
+      },
+      ESFP: {
+        name: "The Spontaneous Connector (ESFP)",
+        desc: "Enthusiastic, cooperative, and fun-loving. You bring vibrant energy to team environments and excel at active communication and engagement.",
+        roles: ["Public Relations Lead", "Event Manager", "Community Facilitator", "Customer Relationship Specialist"]
+      },
+      ENFP: {
+        name: "The Creative Champion (ENFP)",
+        desc: "Inspiring, imaginative, and warm. You see endless possibilities in people and ideas, acting as a powerful advocate for innovative change.",
+        roles: ["Innovation Manager", "Venture Builder", "Brand Lead", "Marketing Strategist"]
+      },
+      ENTP: {
+        name: "The Clever Innovator (ENTP)",
+        desc: "Innovative, strategic, and intellectually playful. You love brainstorming bold ideas, debating theories, and challenging standard rules.",
+        roles: ["Chief Innovation Officer", "Product Lead", "Management Consultant", "R&D Strategist"]
+      },
+      ESTJ: {
+        name: "The Decisive Executive (ESTJ)",
+        desc: "Practical, realistic, and natural organizer. You excel at taking charge of chaotic situations and running projects with military precision.",
+        roles: ["Operations Lead", "General Manager", "Compliance Officer", "Program Manager"]
+      },
+      ESFJ: {
+        name: "The Caring Facilitator (ESFJ)",
+        desc: "Warm, collaborative, and deeply organized. You excel at managing client relationships, building community, and harmonizing teams.",
+        roles: ["Customer Success Director", "Employee Relations Lead", "Account Manager", "Hospitality VP"]
+      },
+      ENFJ: {
+        name: "The Charismatic Catalyst (ENFJ)",
+        desc: "Inspiring, empathetic, and natural leader. You are skilled at consensus-building, guiding personal development, and rallying teams.",
+        roles: ["VP of Human Resources", "Agile Transformation Lead", "Chief People Officer", "Advocacy Director"]
+      },
+      ENTJ: {
+        name: "The Strategic Commander (ENTJ)",
+        desc: "Assertive, decisive, and natural planner. You focus on efficiency, scale, and high-level execution, driving massive transformation.",
+        roles: ["Chief Executive Officer", "Managing Director", "Management Consultant", "Turnaround Consultant"]
+      }
+    };
+
+    const arch = mbtiArchetypes[mbtiType] || mbtiArchetypes.INTJ;
+    careerArchetype = arch.name;
+    careerDescription = arch.desc;
+    recommendedRoles = arch.roles;
   }
 
   return {

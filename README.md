@@ -18,6 +18,7 @@ An enterprise-grade, client-side interactive psychometric simulation engine that
 - **Lumina Spark Personality**: Measures polar opposite behaviors (e.g., Introversion vs Extraversion, Down to Earth vs Big Picture, Outcome vs People Focused, Disciplined vs Inspiring Adaptable) simultaneously on parallel tracks. Deploys a specialized `<LuminaDualSlider/>` dual horizontal slider bar component that allows candidates to map out their comfort level across competing traits to capture adaptive behaviors and co-presence.
 - **Enneagram (Corporate) Personality**: Explores subconscious core professional drivers, blind spots, and defense mechanisms across the 9 primary archetypes (e.g. Perfectionist, Helper, Achiever, etc.) over 18 targeted statements. Deploys the `<LinearScaler/>` component using standard 5-point Likert scale layout blocks to map candidate comfort levels.
 - **Belbin Team Roles Personality**: Measures the 9 primary team role contributions (Plant, Resource Investigator, Co-ordinator, Shaper, Monitor Evaluator, Teamworker, Implementer, Completer Finisher) over 3 sets of 8 diagnostic statements. Deploys an ipsative `<ForcedChoice/>` configured with `allocationMode="point_pool"` and `poolSize="10"` requiring candidates to distribute 10 tokens per set across the contribution statements.
+- **MBTI Typology**: Evaluates four core cognitive domains (Extraversion/Introversion, Sensing/Intuition, Thinking/Feeling, Judging/Perceiving) across 16 everyday scenarios using clear, accessible, everyday language. Deploys the `<LinearScaler/>` component configured with 5-step response increments, generating highly visual archetype profile cards.
 - **Triage Interfaces**: 
   - **Binary Triage**: Minimalist, rapid-fire card-swiping container for HPI, HDS, and MVPI.
   - **Linear Scaler**: Clean, responsive 3/5-point Likert scale selector with direct keyboard selection for NEO-PI-3, HEXACO-PI-R, Saville Wave, and 16PF, as well as a continuous un-ruled slider line for Facet5 (`scaleSteps="0"`).
@@ -55,6 +56,7 @@ An enterprise-grade, client-side interactive psychometric simulation engine that
   - `/src/luminaStatements.ts`: Stores continuous, dual-perspective opposing aspects for Lumina Spark.
   - `/src/enneagramStatements.ts`: Stores targeted professional statements for Enneagram (Corporate).
   - `/src/belbinStatements.ts`: Stores sets of 8 diagnostic contribution statements for Belbin Team Roles.
+  - `/src/mbtiStatements.ts`: Stores everyday scenarios for MBTI Typology.
   - `/src/utils/scoring.ts`: Psychometric engine calculating scores, coherence, latency, ipsative adjustments, and matching archetypes.
   - `/src/components/BinaryTriage.tsx`: Interactive question swiper for Hogan assessments.
   - `/src/components/LinearScaler.tsx`: Interactive 5-point Likert selector for Big Five, HEXACO, and Saville Wave.

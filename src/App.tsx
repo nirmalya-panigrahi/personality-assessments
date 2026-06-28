@@ -37,6 +37,8 @@ import { BIRKMAN_STATEMENTS } from './birkmanStatements';
 import { FACET5_STATEMENTS } from './facet5Statements';
 import { LUMINA_STATEMENTS } from './luminaStatements';
 import { ENNEAGRAM_STATEMENTS } from './enneagramStatements';
+import { BELBIN_STATEMENTS } from './belbinStatements';
+import { MBTI_STATEMENTS } from './mbtiStatements';
 import { UserResponse, FullAssessmentReport } from './types';
 import { calculateScores } from './utils/scoring';
 import BinaryTriage from './components/BinaryTriage';
@@ -49,9 +51,235 @@ import ResultsDashboard from './components/ResultsDashboard';
 import SelfTestSuite from './components/SelfTestSuite';
 import { Compass } from 'lucide-react';
 
+interface AssessmentInfo {
+  type: 'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM' | 'BELBIN' | 'MBTI';
+  id: string;
+  badge: string;
+  badgeColor: string;
+  borderColor: string;
+  items: string;
+  icon: string;
+  title: string;
+  desc: string;
+  btnColor: string;
+  btnText: string;
+}
+
+const ASSESSMENT_CARDS: AssessmentInfo[] = [
+  {
+    type: 'HPI',
+    id: 'btn-initiate-hpi',
+    badge: 'Bright-Side Potential',
+    badgeColor: 'text-teal-600 bg-teal-50 border-teal-100',
+    borderColor: 'border-t-teal-500',
+    items: '200 Items',
+    icon: 'UserCheck',
+    title: 'HPI (Personality Inventory)',
+    desc: 'Assesses everyday characteristics that shape how you work, lead, and collaborate.',
+    btnColor: 'bg-teal-600 hover:bg-teal-700',
+    btnText: 'Begin HPI'
+  },
+  {
+    type: 'HDS',
+    id: 'btn-initiate-hds',
+    badge: 'Stress & Career Derailers',
+    badgeColor: 'text-rose-600 bg-rose-50 border-rose-100',
+    borderColor: 'border-t-rose-500',
+    items: '168 Items',
+    icon: 'AlertOctagon',
+    title: 'HDS (Development Survey)',
+    desc: 'Identifies behavioral blind spots and risk factors that emerge under stress.',
+    btnColor: 'bg-rose-600 hover:bg-rose-700',
+    btnText: 'Begin HDS'
+  },
+  {
+    type: 'MVPI',
+    id: 'btn-initiate-mvpi',
+    badge: 'Motive Drivers & Values',
+    badgeColor: 'text-amber-600 bg-amber-50 border-amber-100',
+    borderColor: 'border-t-amber-500',
+    items: '80 Items',
+    icon: 'Layers',
+    title: 'MVPI (Motives & Values)',
+    desc: 'Evaluates core drivers and values that determine ideal team alignment.',
+    btnColor: 'bg-amber-600 hover:bg-amber-700',
+    btnText: 'Begin MVPI'
+  },
+  {
+    type: 'NEOPI',
+    id: 'btn-initiate-neopi',
+    badge: 'Five-Factor Personality',
+    badgeColor: 'text-indigo-600 bg-indigo-50 border-indigo-100',
+    borderColor: 'border-t-indigo-500',
+    items: '240 Items',
+    icon: 'TrendingUp',
+    title: 'NEO-PI-3 (Big Five)',
+    desc: 'Comprehensive mapping of five core domains and 30 distinct sub-facets.',
+    btnColor: 'bg-indigo-600 hover:bg-indigo-700',
+    btnText: 'Begin NEO-PI-3'
+  },
+  {
+    type: 'HEXACO',
+    id: 'btn-initiate-hexaco',
+    badge: 'Six-Factor Personality',
+    badgeColor: 'text-violet-600 bg-violet-50 border-violet-100',
+    borderColor: 'border-t-violet-500',
+    items: '48 Items',
+    icon: 'Compass',
+    title: 'HEXACO-PI-R',
+    desc: 'Measures standard Big Five traits with an additional Honesty-Humility factor.',
+    btnColor: 'bg-violet-600 hover:bg-violet-700',
+    btnText: 'Begin HEXACO'
+  },
+  {
+    type: 'SAVILLE',
+    id: 'btn-initiate-saville',
+    badge: 'Professional Styles',
+    badgeColor: 'text-indigo-600 bg-indigo-50 border-indigo-100',
+    borderColor: 'border-t-indigo-600',
+    items: '16 Items (Dual)',
+    icon: 'Compass',
+    title: 'Saville Wave',
+    desc: 'Analyzes professional behavior using combined ratings and forced-choice ties.',
+    btnColor: 'bg-indigo-600 hover:bg-indigo-700',
+    btnText: 'Begin Saville'
+  },
+  {
+    type: 'PF16',
+    id: 'btn-initiate-pf16',
+    badge: 'Primary Traits & Factors',
+    badgeColor: 'text-emerald-600 bg-emerald-50 border-emerald-100',
+    borderColor: 'border-t-emerald-500',
+    items: '16 Items',
+    icon: 'UserCheck',
+    title: '16PF Assessment',
+    desc: 'Measures 16 primary personality factors based on Cattell’s classic model.',
+    btnColor: 'bg-emerald-600 hover:bg-emerald-700',
+    btnText: 'Begin 16PF'
+  },
+  {
+    type: 'CPI',
+    id: 'btn-initiate-cpi',
+    badge: 'Leadership Dynamics',
+    badgeColor: 'text-indigo-600 bg-indigo-50 border-indigo-100',
+    borderColor: 'border-t-indigo-500',
+    items: '260 Items (Triage)',
+    icon: 'UserCheck',
+    title: 'California Psych (CPI)',
+    desc: 'Assesses interpersonal effectiveness and leadership capacity via rapid triage.',
+    btnColor: 'bg-indigo-500 hover:bg-indigo-600',
+    btnText: 'Begin CPI'
+  },
+  {
+    type: 'OPQ32',
+    id: 'btn-initiate-opq32',
+    badge: 'Occupational Styles',
+    badgeColor: 'text-indigo-600 bg-indigo-50 border-indigo-100',
+    borderColor: 'border-t-indigo-600',
+    items: '8 Blocks (Ipsative)',
+    icon: 'Briefcase',
+    title: 'OPQ32 Personality',
+    desc: 'Maps professional behavior patterns using ipsative forced-choice blocks.',
+    btnColor: 'bg-indigo-600 hover:bg-indigo-700',
+    btnText: 'Begin OPQ32'
+  },
+  {
+    type: 'BIRKMAN',
+    id: 'btn-initiate-birkman',
+    badge: 'Dual-Perspective',
+    badgeColor: 'text-amber-600 bg-amber-50 border-amber-100',
+    borderColor: 'border-t-amber-500',
+    items: '10 Items (Triage)',
+    icon: 'UserCheck',
+    title: 'Birkman Method',
+    desc: 'Contrast typical actions with core relational and managerial expectations.',
+    btnColor: 'bg-amber-500 hover:bg-amber-600',
+    btnText: 'Begin Birkman'
+  },
+  {
+    type: 'FACET5',
+    id: 'btn-initiate-facet5',
+    badge: 'Continuous Differential',
+    badgeColor: 'text-indigo-600 bg-indigo-50 border-indigo-100',
+    borderColor: 'border-t-indigo-600',
+    items: '8 Items (Slider)',
+    icon: 'Activity',
+    title: 'Facet5 Personality',
+    desc: 'Evaluates core personality dimensions using a high-precision continuous slider.',
+    btnColor: 'bg-indigo-600 hover:bg-indigo-700',
+    btnText: 'Begin Facet5'
+  },
+  {
+    type: 'LUMINA',
+    id: 'btn-initiate-lumina',
+    badge: 'Co-Presence Aspect',
+    badgeColor: 'text-pink-600 bg-pink-50 border-pink-100',
+    borderColor: 'border-t-pink-500',
+    items: '8 Dual Items',
+    icon: 'Layers',
+    title: 'Lumina Spark',
+    desc: 'Measures opposing behavioral facets simultaneously using parallel dual sliders.',
+    btnColor: 'bg-pink-600 hover:bg-pink-700',
+    btnText: 'Begin Lumina'
+  },
+  {
+    type: 'ENNEAGRAM',
+    id: 'btn-initiate-enneagram',
+    badge: 'Core Drivers',
+    badgeColor: 'text-violet-600 bg-violet-50 border-violet-100',
+    borderColor: 'border-t-violet-500',
+    items: '18 Items',
+    icon: 'Compass',
+    title: 'Enneagram (Corporate)',
+    desc: 'Unveils subconscious professional motivations across 9 classic archetypes.',
+    btnColor: 'bg-violet-600 hover:bg-violet-700',
+    btnText: 'Begin Enneagram'
+  },
+  {
+    type: 'BELBIN',
+    id: 'btn-initiate-belbin',
+    badge: 'Team Dynamics',
+    badgeColor: 'text-amber-600 bg-amber-50 border-amber-100',
+    borderColor: 'border-t-amber-500',
+    items: '3 Sets (Pool)',
+    icon: 'Compass',
+    title: 'Belbin Team Roles',
+    desc: 'Evaluates role-based strengths using an interactive 10-point allocation pool.',
+    btnColor: 'bg-amber-600 hover:bg-amber-700',
+    btnText: 'Begin Belbin'
+  },
+  {
+    type: 'MBTI',
+    id: 'btn-initiate-mbti',
+    badge: 'Cognitive Archetype',
+    badgeColor: 'text-teal-600 bg-teal-50 border-teal-100',
+    borderColor: 'border-t-teal-500',
+    items: '16 Scenarios',
+    icon: 'Compass',
+    title: 'MBTI Typology',
+    desc: 'Reveals cognitive style profiles through simple, everyday professional scenarios.',
+    btnColor: 'bg-teal-600 hover:bg-teal-700',
+    btnText: 'Begin MBTI'
+  }
+];
+
+const getIconComponent = (iconName: string, borderColor: string) => {
+  const colorClass = borderColor.replace('border-t-', 'text-');
+  switch (iconName) {
+    case 'UserCheck': return <UserCheck className={`w-3.5 h-3.5 ${colorClass}`} />;
+    case 'AlertOctagon': return <AlertOctagon className={`w-3.5 h-3.5 text-rose-500 animate-pulse`} />;
+    case 'Layers': return <Layers className={`w-3.5 h-3.5 ${colorClass}`} />;
+    case 'TrendingUp': return <TrendingUp className={`w-3.5 h-3.5 ${colorClass}`} />;
+    case 'Compass': return <Compass className={`w-3.5 h-3.5 ${colorClass}`} />;
+    case 'Briefcase': return <Briefcase className={`w-3.5 h-3.5 ${colorClass}`} />;
+    case 'Activity': return <Activity className={`w-3.5 h-3.5 ${colorClass}`} />;
+    default: return <UserCheck className={`w-3.5 h-3.5 ${colorClass}`} />;
+  }
+};
+
 export default function App() {
   const [phase, setPhase] = useState<'welcome' | 'testing' | 'results'>('welcome');
-  const [assessmentType, setAssessmentType] = useState<'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM'>('HPI');
+  const [assessmentType, setAssessmentType] = useState<'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM' | 'BELBIN' | 'MBTI'>('HPI');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [responses, setResponses] = useState<UserResponse[]>([]);
   const [report, setReport] = useState<FullAssessmentReport | null>(null);
@@ -92,9 +320,15 @@ export default function App() {
     assessmentType === 'BIRKMAN' ? (BIRKMAN_STATEMENTS as any) :
     assessmentType === 'FACET5' ? (FACET5_STATEMENTS as any) :
     assessmentType === 'LUMINA' ? (LUMINA_STATEMENTS as any) :
-    ENNEAGRAM_STATEMENTS;
+    assessmentType === 'ENNEAGRAM' ? ENNEAGRAM_STATEMENTS :
+    assessmentType === 'BELBIN' ? (BELBIN_STATEMENTS as any) :
+    MBTI_STATEMENTS;
 
-  const handleStartAssessment = (type: 'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM') => {
+  const currentBelbinSet = assessmentType === 'BELBIN' 
+    ? BELBIN_STATEMENTS.filter(s => s.setId === (currentIndex + 1)) 
+    : [];
+
+  const handleStartAssessment = (type: 'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM' | 'BELBIN' | 'MBTI') => {
     setAssessmentType(type);
     setResponses([]);
     setCurrentIndex(0);
@@ -293,7 +527,28 @@ export default function App() {
     }
   };
 
-  const handleSimulateComplete = (mockResponses: UserResponse[], type: 'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM') => {
+  const handleBelbinAnswer = (allocations: Record<number, number>, latencyMs: number) => {
+    // Convert allocations (statementId -> points) to UserResponses
+    const newResponses = Object.entries(allocations).map(([id, points]) => ({
+      statementId: Number(id),
+      belbinPoints: points,
+      latencyMs: Math.round(latencyMs / 8),
+      timestamp: Date.now()
+    }));
+
+    const nextResponses = [...responses, ...newResponses];
+    setResponses(nextResponses);
+
+    if (currentIndex < 2) {
+      setCurrentIndex(prev => prev + 1);
+    } else {
+      const finalReport = calculateScores(nextResponses, 'BELBIN');
+      setReport(finalReport);
+      setPhase('results');
+    }
+  };
+
+  const handleSimulateComplete = (mockResponses: UserResponse[], type: 'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM' | 'BELBIN' | 'MBTI') => {
     setAssessmentType(type);
     const simulatedReport = calculateScores(mockResponses, type);
     setResponses(mockResponses);
@@ -313,34 +568,36 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
       
       {/* Upper Navigation Bar */}
-      <header className="bg-white border-b border-slate-200/60 shadow-2xs py-4 px-6 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-white font-mono font-bold text-base tracking-tighter">
-              HPS
-            </div>
-            <div>
-              <div className="text-sm font-bold text-slate-800 tracking-tight flex items-center gap-1.5">
-                Hogan Psychometric Suite
-                <span className="text-3xs bg-slate-100 text-slate-600 border border-slate-200 font-mono px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
-                  HPS v2.0
-                </span>
+      {phase !== 'welcome' && (
+        <header className="bg-white border-b border-slate-200/60 shadow-2xs py-4 px-6 sticky top-0 z-50">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-white font-mono font-bold text-base tracking-tighter">
+                HPS
               </div>
-              <p className="text-3xs text-slate-400 font-mono tracking-widest uppercase">Professional Reputation & Stress Diagnosis</p>
+              <div>
+                <div className="text-sm font-bold text-slate-800 tracking-tight flex items-center gap-1.5">
+                  Hogan Psychometric Suite
+                  <span className="text-3xs bg-slate-100 text-slate-600 border border-slate-200 font-mono px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                    HPS v2.0
+                  </span>
+                </div>
+                <p className="text-3xs text-slate-400 font-mono tracking-widest uppercase">Professional Reputation & Stress Diagnosis</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => setShowDevConsole(prev => !prev)}
+                className="text-2xs font-mono px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-lg border border-slate-200 flex items-center gap-1.5 cursor-pointer active:scale-95 transition"
+              >
+                <Cpu className="w-3.5 h-3.5" />
+                {showDevConsole ? "Hide Test Suite" : "Psychometric Test Suite"}
+              </button>
             </div>
           </div>
-
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setShowDevConsole(prev => !prev)}
-              className="text-2xs font-mono px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-lg border border-slate-200 flex items-center gap-1.5 cursor-pointer active:scale-95 transition"
-            >
-              <Cpu className="w-3.5 h-3.5" />
-              {showDevConsole ? "Hide Test Suite" : "Psychometric Test Suite"}
-            </button>
-          </div>
-        </div>
-      </header>
+        </header>
+      )}
 
       {/* Main Container Content */}
       <main className="flex-grow flex items-center justify-center py-8">
@@ -370,657 +627,122 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.3 }}
-                className="max-w-5xl mx-auto px-4 space-y-10"
+                className="max-w-7xl mx-auto px-4 space-y-8"
               >
                 {/* Hero Headline */}
-                <div className="text-center space-y-3">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900/5 text-slate-700 rounded-full border border-slate-200 text-xs font-mono font-semibold">
-                    <Sparkles className="w-3.5 h-3.5 text-orange-500" />
-                    GOLD STANDARD PSYCHOMETRICS
+                <div className="text-center space-y-2 relative">
+                  <div className="absolute top-0 right-0 sm:block hidden">
+                    <button
+                      onClick={() => setShowDevConsole(prev => !prev)}
+                      className="text-[10px] font-mono px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg border border-slate-200/80 flex items-center gap-1 cursor-pointer active:scale-95 transition"
+                    >
+                      <Cpu className="w-3 h-3" />
+                      {showDevConsole ? "Hide Demo Console" : "Demo Console"}
+                    </button>
                   </div>
-                  <h2 className="text-3xl sm:text-4xl font-serif text-slate-900 font-semibold tracking-tight">
-                    Everyday Bright Side. Stress Derailers. Drivers & Big Five.
+
+                  <h2 className="text-2xl sm:text-3xl font-serif text-slate-900 font-semibold tracking-tight">
+                    Psychometric Assessment Suites
                   </h2>
-                  <p className="text-slate-500 max-w-2xl mx-auto text-xs sm:text-sm leading-relaxed">
-                    Hogan & Big Five psychometrics help diagnose core potential, high-stakes derailment risks, values, and behavioral characteristics. Choose an assessment below.
-                  </p>
-                </div>
-
-                {/* FIVE ASSESSMENT SELECTOR CARDS */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                  
-                  {/* CARD 1: HPI */}
-                  <div className="bg-white border-t-4 border-t-teal-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded border border-teal-100 uppercase tracking-widest">
-                          Bright-Side Potential
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          200 Items
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <UserCheck className="w-4 h-4 text-teal-500" />
-                          HPI (Personality Inventory)
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Assesses everyday characteristics that shape how you work, lead, collaborate, and manage yourself under normal conditions.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED PRIMARY SCALES:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Adjustment</div>
-                          <div>• Ambition</div>
-                          <div>• Sociability</div>
-                          <div>• Sensitivity</div>
-                          <div>• Prudence</div>
-                          <div>• Inquisitive</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-hpi"
-                      onClick={() => handleStartAssessment('HPI')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 200-Item HPI
-                    </button>
-                  </div>
-
-                  {/* CARD 2: HDS */}
-                  <div className="bg-white border-t-4 border-t-rose-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-100 uppercase tracking-widest">
-                          Stress & Career Derailers
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          168 Items
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <AlertOctagon className="w-4 h-4 text-rose-500 animate-pulse" />
-                          HDS (Development Survey)
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Assesses "dark side" behaviors, overplayed strengths, and dysfunctional habits that emerge under stress or fatigue.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED DERAILER SCALES:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Excitable</div>
-                          <div>• Skeptical</div>
-                          <div>• Cautious</div>
-                          <div>• Reserved</div>
-                          <div>• Leisurely</div>
-                          <div>• Bold & Diligent</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-hds"
-                      onClick={() => handleStartAssessment('HDS')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 168-Item HDS
-                    </button>
-                  </div>
-
-                  {/* CARD 3: MVPI */}
-                  <div className="bg-white border-t-4 border-t-amber-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100 uppercase tracking-widest">
-                          Motive Drivers & Values
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          80 Items
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <Layers className="w-4 h-4 text-amber-500" />
-                          MVPI (Motives & Values)
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Evaluates core personal motivators, value drivers, and the organizational environments where you thrive.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED VALUES SCALES:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Aesthetic</div>
-                          <div>• Affiliation</div>
-                          <div>• Altruistic</div>
-                          <div>• Commerce</div>
-                          <div>• Hedonism</div>
-                          <div>• Power & Security</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-mvpi"
-                      onClick={() => handleStartAssessment('MVPI')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 80-Item MVPI
-                    </button>
-                  </div>
-
-                  {/* CARD 4: NEO-PI-3 */}
-                  <div className="bg-white border-t-4 border-t-indigo-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 uppercase tracking-widest">
-                          Five-Factor Personality
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          240 Items
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <TrendingUp className="w-4 h-4 text-indigo-500" />
-                          NEO-PI-3 (Big Five Factor)
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Maps five core domains of personality split across 30 distinct behavioral facets on an intuitive 5-point scale.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED DOMAIN SCALES:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Neuroticism</div>
-                          <div>• Extraversion</div>
-                          <div>• Openness</div>
-                          <div>• Agreeableness</div>
-                          <div>• Conscientiousness</div>
-                          <div>• 30 Sub-Facets</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-neopi"
-                      onClick={() => handleStartAssessment('NEOPI')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 240-Item NEO-PI-3
-                    </button>
-                  </div>
-
-                  {/* CARD 5: HEXACO-PI-R */}
-                  <div className="bg-white border-t-4 border-t-violet-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-violet-600 bg-violet-50 px-2 py-0.5 rounded border border-violet-100 uppercase tracking-widest">
-                          Six-Factor Personality
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          48 Items
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <Compass className="w-4 h-4 text-violet-500" />
-                          HEXACO-PI-R
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Assesses the standard Big Five factors alongside a crucial sixth scale measuring Honesty-Humility dimensions.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED PRIMARY SCALES:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Honesty-Humility</div>
-                          <div>• Emotionality</div>
-                          <div>• Extraversion</div>
-                          <div>• Agreeableness</div>
-                          <div>• Conscientiousness</div>
-                          <div>• Openness</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-hexaco"
-                      onClick={() => handleStartAssessment('HEXACO')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 48-Item HEXACO
-                    </button>
-                  </div>
-
-                  {/* CARD 6: SAVILLE WAVE */}
-                  <div className="bg-white border-t-4 border-t-indigo-600 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 uppercase tracking-widest">
-                          Professional Styles & Motives
-                        </span>
-                        <span className="text-2xs font-mono text-indigo-550 font-bold">
-                          16 Items (Dual-Stage)
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <Compass className="w-4 h-4 text-indigo-600 animate-spin-slow" />
-                          Saville Wave
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Measures overlapping professional behaviors. Uses Stage 1 Likert ratings followed by Stage 2 Forced-Choice tiebreakers.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED PROFESSIONAL CLUSTERS:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Thought</div>
-                          <div>• Influence</div>
-                          <div>• Adaptability</div>
-                          <div>• Delivery</div>
-                          <div>• 16 Detailed Styles</div>
-                          <div>• Ipsative Scaling</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-saville"
-                      onClick={() => handleStartAssessment('SAVILLE')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 16-Item Saville Wave
-                    </button>
-                  </div>
-
-                  {/* CARD 7: 16PF ASSESSMENT */}
-                  <div className="bg-white border-t-4 border-t-emerald-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100 uppercase tracking-widest">
-                          Primary Traits & Factors
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          16 Items
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <UserCheck className="w-4 h-4 text-emerald-500" />
-                          16PF Assessment
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Measures Cattell’s 16 primary personality trait factor statements using a neutral, descriptive tone and 3-option selection.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED PRIMARY FACTORS:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Warmth & Reasoning</div>
-                          <div>• Emotional Stability</div>
-                          <div>• Dominance & Liveliness</div>
-                          <div>• Rule-Consciousness</div>
-                          <div>• Social Boldness</div>
-                          <div>• 16 Primary Scales</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-pf16"
-                      onClick={() => handleStartAssessment('PF16')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 16-Item 16PF
-                    </button>
-                  </div>
-
-                  {/* CARD 8: CPI Personality */}
-                  <div className="bg-white border-t-4 border-t-indigo-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 uppercase tracking-widest">
-                          Social & Leadership Dynamics
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          260 Items (Triage)
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <UserCheck className="w-4 h-4 text-indigo-500" />
-                          California Psych (CPI)
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Measures social interaction, leadership potential, and self-management using an infinite-scroll triage format.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED CPI SCALES:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Dominance (Do)</div>
-                          <div>• Empathy (Em)</div>
-                          <div>• Independence (In)</div>
-                          <div>• Responsibility (Re)</div>
-                          <div>• Tolerance (To)</div>
-                          <div>• 20 Leadership Scales</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-cpi"
-                      onClick={() => handleStartAssessment('CPI')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 260-Item CPI
-                    </button>
-                  </div>
-
-                  {/* CARD 9: OPQ32 Personality */}
-                  <div className="bg-white border-t-4 border-t-indigo-600 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 uppercase tracking-widest">
-                          Occupational Styles (SHL)
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          8 Blocks (Ipsative)
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <Briefcase className="w-4 h-4 text-indigo-600" />
-                          OPQ32 Personality
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Generates statement groups with 4 distinct professional behaviors. Uses ipsative forced-choice selection to map your workplace style.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED STYLES:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Relationships</div>
-                          <div>• Thinking</div>
-                          <div>• Feelings</div>
-                          <div>• Dynamism</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-opq32"
-                      onClick={() => handleStartAssessment('OPQ32')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 8-Block OPQ32
-                    </button>
-                  </div>
-
-                  {/* CARD 10: Birkman Method */}
-                  <div className="bg-white border-t-4 border-t-amber-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100 uppercase tracking-widest">
-                          Dual-Perspective Inventory
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          10 Items (Triage)
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <UserCheck className="w-4 h-4 text-amber-500" />
-                          Birkman Method
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Evaluates self-reflection items split into twin contexts: "How I typically act" versus "What I expect from my manager and team."
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED PERSPECTIVES:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Social Energy</div>
-                          <div>• Activity Level</div>
-                          <div>• Structure</div>
-                          <div>• Authority</div>
-                          <div>• Empathy</div>
-                          <div>• Thought</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-birkman"
-                      onClick={() => handleStartAssessment('BIRKMAN')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 10-Item Birkman
-                    </button>
-                  </div>
-
-                  {/* CARD 11: Facet5 */}
-                  <div className="bg-white border-t-4 border-t-indigo-600 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 uppercase tracking-widest">
-                          Continuous Differential
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          8 Items (Slider)
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <Activity className="w-4 h-4 text-indigo-600 animate-pulse" />
-                          Facet5 Personality
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Maps continuous personality dimensions built on classic semantic differential pairings (Left Pole vs Right Pole) using a raw pixel-coordinate slider.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED FACTORS:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Will (Determination)</div>
-                          <div>• Energy (Activity)</div>
-                          <div>• Affiliation (Support)</div>
-                          <div>• Control (Discipline)</div>
-                          <div>• Emotionality (Tension)</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-facet5"
-                      onClick={() => handleStartAssessment('FACET5')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 8-Item Facet5
-                    </button>
-                  </div>
-
-                  {/* CARD 12: Lumina Spark */}
-                  <div className="bg-white border-t-4 border-t-pink-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-pink-600 bg-pink-50 px-2 py-0.5 rounded border border-pink-100 uppercase tracking-widest">
-                          Co-Presence Aspect
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          8 Dual Items (Dual-Slider)
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <Layers className="w-4 h-4 text-pink-500 animate-pulse" />
-                          Lumina Spark
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Measures polar opposite traits simultaneously using dual parallel horizontal slider bars. Captures versatile adaptive behaviors and behavioral "co-presence".
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">MEASURED OPPOSITES:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Introvert vs Extravert</div>
-                          <div>• Earthy vs Big Picture</div>
-                          <div>• Outcome vs People</div>
-                          <div>• Discipline vs Adaptable</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-lumina"
-                      onClick={() => handleStartAssessment('LUMINA')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-pink-600 hover:bg-pink-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 8-Item Lumina Spark
-                    </button>
-                  </div>
-
-                  {/* CARD 13: Enneagram (Corporate) */}
-                  <div className="bg-white border-t-4 border-t-violet-500 border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-3xs font-mono font-bold text-violet-600 bg-violet-50 px-2 py-0.5 rounded border border-violet-100 uppercase tracking-widest">
-                          Core Drivers
-                        </span>
-                        <span className="text-2xs font-mono text-slate-400">
-                          18 Items (5-Pt Likert)
-                        </span>
-                      </div>
-                      
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                          <Compass className="w-4 h-4 text-violet-500" />
-                          Enneagram (Corporate)
-                        </h3>
-                        <p className="text-2xs text-slate-500 mt-1 leading-relaxed">
-                          Uncovers subconscious professional drivers, blind spots, and defense mechanisms across the 9 primary archetypes. Uses standardized 5-point Likert scale layout blocks.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1 pt-1">
-                        <span className="text-3xs font-mono font-bold text-slate-400 tracking-wider uppercase block">PRIMARY TYPES COVERED:</span>
-                        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-3xs text-slate-600 font-mono">
-                          <div>• Perfectionist & Helper</div>
-                          <div>• Achiever & Individualist</div>
-                          <div>• Investigator & Loyalist</div>
-                          <div>• Enthusiast & Challenger</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      id="btn-initiate-enneagram"
-                      onClick={() => handleStartAssessment('ENNEAGRAM')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-medium shadow-sm transition transform hover:-translate-y-0.5 cursor-pointer text-xs"
-                    >
-                      <Play className="w-3 h-3 fill-white text-white" />
-                      Begin 18-Item Enneagram
-                    </button>
-                  </div>
-
-                </div>
-
-                {/* Structural constraints grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto pt-4">
-                  <div className="bg-white border border-slate-200/70 p-4 rounded-xl space-y-1">
-                    <div className="flex items-center gap-2">
-                      <Keyboard className="w-4 h-4 text-slate-600" />
-                      <h4 className="font-semibold text-slate-850 text-xs">Rapid Triage Protocol</h4>
-                    </div>
-                    <p className="text-2xs text-slate-500 leading-relaxed">
-                      Optimized for speed. Use the physical <kbd className="bg-slate-100 px-1 rounded font-mono text-slate-600">Left Arrow</kbd> key for Disagree, and the <kbd className="bg-slate-100 px-1 rounded font-mono text-slate-600">Right Arrow</kbd> key for Agree.
-                    </p>
-                  </div>
-
-                  <div className="bg-white border border-slate-200/70 p-4 rounded-xl space-y-1">
-                    <div className="flex items-center gap-2">
-                      <Activity className="w-4 h-4 text-slate-600 animate-pulse" />
-                      <h4 className="font-semibold text-slate-850 text-xs">Timing & Latency Capture</h4>
-                    </div>
-                    <p className="text-2xs text-slate-500 leading-relaxed">
-                      Our metrics engine tracks decision latency millisecond variations. Fluctuations detect hesitation, calibration biases, and fatigue curves.
-                    </p>
-                  </div>
-
-                  <div className="bg-white border border-slate-200/70 p-4 rounded-xl space-y-1">
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-slate-600" />
-                      <h4 className="font-semibold text-slate-850 text-xs">backtrackingAllowed="false"</h4>
-                    </div>
-                    <p className="text-2xs text-slate-500 leading-relaxed">
-                      Anti-gaming mechanism. You cannot backtrack or modify past responses. This captures raw subconscious professional intuition perfectly.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Keyboard Calibration Practice widget */}
-                <div className="bg-slate-100/80 border border-slate-200/60 rounded-2xl p-4 max-w-md mx-auto space-y-2 text-center">
-                  <div className="text-3xs font-mono font-bold text-slate-500 tracking-wider">
-                    OPTIONAL HARDWARE KEYBOARD CALIBRATION
-                  </div>
-                  <p className="text-3xs text-slate-400">
-                    Press Left or Right arrow keys on your keyboard now to calibrate input.
+                  <p className="text-slate-500 max-w-xl mx-auto text-xs sm:text-sm leading-relaxed">
+                    Select an assessment below to evaluate traits, team dynamics, values, and behavioral characteristics.
                   </p>
 
-                  <div className="h-6 flex items-center justify-center">
-                    {demoKeyPress ? (
-                      <span className="text-3xs font-mono font-bold text-teal-600 bg-teal-50 px-2.5 py-0.5 rounded border border-teal-200 animate-bounce">
-                        Calibrated Input: {demoKeyPress}
-                      </span>
-                    ) : (
-                      <span className="text-3xs font-mono text-slate-400 italic">
-                        (Awaiting hardware input...)
-                      </span>
-                    )}
+                  <div className="sm:hidden flex justify-center pt-1">
+                    <button
+                      onClick={() => setShowDevConsole(prev => !prev)}
+                      className="text-[10px] font-mono px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg border border-slate-200/80 flex items-center gap-1 cursor-pointer active:scale-95 transition"
+                    >
+                      <Cpu className="w-3 h-3" />
+                      {showDevConsole ? "Hide Demo Console" : "Demo Console"}
+                    </button>
+                  </div>
+                </div>
+
+                {/* SLIM, HIGHER DENSITY GRID OF 15 CARDS */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 max-w-7xl mx-auto">
+                  {ASSESSMENT_CARDS.map(card => (
+                    <div
+                      key={card.type}
+                      className={`bg-white border-t-4 ${card.borderColor} border border-slate-200/80 rounded-xl shadow-sm hover:shadow transition-all duration-200 p-4 flex flex-col justify-between space-y-3`}
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className={`text-[9px] font-mono font-bold ${card.badgeColor} px-1.5 py-0.5 rounded border uppercase tracking-wider truncate max-w-[70%]`}>
+                            {card.badge}
+                          </span>
+                          <span className="text-[9px] font-mono text-slate-400 shrink-0">
+                            {card.items}
+                          </span>
+                        </div>
+                        
+                        <div>
+                          <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5 leading-tight">
+                            {getIconComponent(card.icon, card.borderColor)}
+                            {card.title}
+                          </h3>
+                          <p className="text-[10px] text-slate-500 mt-1 leading-snug">
+                            {card.desc}
+                          </p>
+                        </div>
+                      </div>
+
+                      <button
+                        id={card.id}
+                        onClick={() => handleStartAssessment(card.type)}
+                        className="w-full inline-flex items-center justify-center gap-1 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-medium shadow-sm transition cursor-pointer text-[10px]"
+                      >
+                        <Play className="w-2.5 h-2.5 fill-white text-white" />
+                        {card.btnText}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Key indicators and practice calibration */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto pt-4">
+                  <div className="flex items-start gap-3 p-3 bg-white border border-slate-200/60 rounded-xl">
+                    <Keyboard className="w-4 h-4 text-slate-500 mt-0.5 shrink-0" />
+                    <div>
+                      <h4 className="font-medium text-slate-800 text-2xs">Rapid Triage</h4>
+                      <p className="text-[10px] text-slate-500 mt-0.5">Use Arrow Keys (← / →) for rapid answers.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-3 bg-white border border-slate-200/60 rounded-xl">
+                    <Activity className="w-4 h-4 text-slate-500 mt-0.5 shrink-0" />
+                    <div>
+                      <h4 className="font-medium text-slate-800 text-2xs">Timing Metrics</h4>
+                      <p className="text-[10px] text-slate-500 mt-0.5">Measures millisecond latency variations.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-3 bg-white border border-slate-200/60 rounded-xl">
+                    <Clock className="w-4 h-4 text-slate-500 mt-0.5 shrink-0" />
+                    <div>
+                      <h4 className="font-medium text-slate-800 text-2xs">No Backtracking</h4>
+                      <p className="text-[10px] text-slate-500 mt-0.5">Captures subconscious professional intuition.</p>
+                    </div>
+                  </div>
+
+                  {/* Integrated Calibrator widget */}
+                  <div className="flex items-center justify-center p-3 bg-slate-100/60 border border-slate-200/60 rounded-xl text-center">
+                    <div className="space-y-1 w-full">
+                      <div className="text-[9px] font-mono font-bold text-slate-500 uppercase tracking-wider">
+                        Input Calibrator
+                      </div>
+                      <div className="h-4 flex items-center justify-center">
+                        {demoKeyPress ? (
+                          <span className="text-[9px] font-mono font-bold text-teal-600 bg-teal-50 px-1.5 py-0.5 rounded border border-teal-200 animate-bounce">
+                            Received: {demoKeyPress}
+                          </span>
+                        ) : (
+                          <span className="text-[9px] text-slate-400 italic">
+                            Press Left/Right Arrow to calibrate
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -1052,13 +774,22 @@ export default function App() {
                       onAnswer={handleAnswer}
                     />
                   )
-                ) : assessmentType === 'NEOPI' || assessmentType === 'HEXACO' || assessmentType === 'PF16' || assessmentType === 'ENNEAGRAM' ? (
+                ) : assessmentType === 'NEOPI' || assessmentType === 'HEXACO' || assessmentType === 'PF16' || assessmentType === 'ENNEAGRAM' || assessmentType === 'MBTI' ? (
                   <LinearScaler
                     statement={statements[currentIndex]}
                     currentIndex={currentIndex}
                     totalCount={statements.length}
                     onAnswer={handleAnswer}
                     scaleSteps={assessmentType === 'PF16' ? '3' : '5'}
+                  />
+                ) : assessmentType === 'BELBIN' ? (
+                  <ForcedChoice
+                    allocationMode="point_pool"
+                    belbinSet={currentBelbinSet}
+                    currentIndex={currentIndex}
+                    totalCount={3}
+                    poolSize={10}
+                    onAnswerBelbinSet={handleBelbinAnswer}
                   />
                 ) : assessmentType === 'CPI' ? (
                   <CpiListTriage
@@ -1130,17 +861,19 @@ export default function App() {
       </main>
 
       {/* Corporate Footnotes and details */}
-      <footer className="bg-white border-t border-slate-200/60 py-6 px-6 text-center text-3xs font-mono text-slate-400">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span>Hogan Psychometric Suite Framework • Confidential Client Assessment Simulation Engine</span>
-          <div className="flex gap-4">
-            <span className="flex items-center gap-1.5 text-slate-600 font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5" /> SECURE SANDBOX PIPELINE
-            </span>
-            <span>NO COOKIES • LOCAL STORAGE PRIVACY</span>
+      {phase !== 'welcome' && (
+        <footer className="bg-white border-t border-slate-200/60 py-6 px-6 text-center text-3xs font-mono text-slate-400">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>Hogan Psychometric Suite Framework • Confidential Client Assessment Simulation Engine</span>
+            <div className="flex gap-4">
+              <span className="flex items-center gap-1.5 text-slate-600 font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5" /> SECURE SANDBOX PIPELINE
+              </span>
+              <span>NO COOKIES • LOCAL STORAGE PRIVACY</span>
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      )}
 
     </div>
   );

@@ -48,6 +48,20 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
         case 'Low': return 'text-slate-600 bg-slate-50/50 border-slate-200';
       }
     }
+    if (report.assessmentType === 'BELBIN') {
+      switch (level) {
+        case 'High': return 'text-amber-600 bg-amber-50/50 border-amber-200';
+        case 'Moderate': return 'text-indigo-600 bg-indigo-50/50 border-indigo-200';
+        case 'Low': return 'text-slate-600 bg-slate-50/50 border-slate-200';
+      }
+    }
+    if (report.assessmentType === 'MBTI') {
+      switch (level) {
+        case 'High': return 'text-teal-600 bg-teal-50/50 border-teal-200';
+        case 'Moderate': return 'text-indigo-600 bg-indigo-50/50 border-indigo-200';
+        case 'Low': return 'text-slate-600 bg-slate-50/50 border-slate-200';
+      }
+    }
     if (report.assessmentType === 'LUMINA') {
       switch (level) {
         case 'High': return 'text-pink-600 bg-pink-50/50 border-pink-200';
@@ -76,6 +90,20 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
     if (report.assessmentType === 'ENNEAGRAM') {
       switch (level) {
         case 'High': return 'bg-violet-500';
+        case 'Moderate': return 'bg-indigo-500';
+        case 'Low': return 'bg-slate-400';
+      }
+    }
+    if (report.assessmentType === 'BELBIN') {
+      switch (level) {
+        case 'High': return 'bg-amber-500';
+        case 'Moderate': return 'bg-indigo-500';
+        case 'Low': return 'bg-slate-400';
+      }
+    }
+    if (report.assessmentType === 'MBTI') {
+      switch (level) {
+        case 'High': return 'bg-teal-500';
         case 'Moderate': return 'bg-indigo-500';
         case 'Low': return 'bg-slate-400';
       }
@@ -148,22 +176,48 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
       <div 
         id="results-hero-header" 
         class={`bg-gradient-to-br rounded-3xl p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 ${
-          isHds 
+          report.assessmentType === 'BELBIN'
+            ? 'from-slate-900 via-slate-800 to-amber-950 border-r-4 border-amber-500'
+            : report.assessmentType === 'MBTI'
+            ? 'from-slate-900 via-slate-800 to-teal-950 border-r-4 border-teal-500'
+            : report.assessmentType === 'ENNEAGRAM'
+            ? 'from-slate-900 via-slate-800 to-violet-950 border-r-4 border-violet-500'
+            : isHds 
             ? 'from-slate-900 via-slate-800 to-rose-950 border-r-4 border-rose-500' 
             : 'from-slate-900 via-slate-800 to-teal-950 border-r-4 border-teal-500'
         }`}
       >
         <div class="space-y-4 max-w-2xl text-center md:text-left">
           <div class={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-mono ${
-            isHds 
+            report.assessmentType === 'BELBIN'
+              ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+              : report.assessmentType === 'MBTI'
+              ? 'bg-teal-500/20 text-teal-300 border-teal-500/30'
+              : report.assessmentType === 'ENNEAGRAM'
+              ? 'bg-violet-500/20 text-violet-300 border-violet-500/30'
+              : isHds 
               ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' 
               : 'bg-teal-500/20 text-teal-300 border-teal-500/30'
           }`}>
             <Sparkles class="w-3.5 h-3.5" />
-            {isHds ? "HOGAN DEVELOPMENT SURVEY (HDS) COMPLETED" : "HOGAN PERSONALITY INVENTORY (HPI) COMPLETED"}
+            {report.assessmentType === 'BELBIN'
+              ? "BELBIN TEAM ROLES ANALYSIS COMPLETED"
+              : report.assessmentType === 'MBTI'
+              ? "MBTI PERSONALITY TYPOLOGY COMPLETED"
+              : report.assessmentType === 'ENNEAGRAM'
+              ? "ENNEAGRAM CORPORATE DRIVERS COMPLETED"
+              : isHds
+              ? "HOGAN DEVELOPMENT SURVEY (HDS) COMPLETED"
+              : "HOGAN PERSONALITY INVENTORY (HPI) COMPLETED"}
           </div>
           <h1 class="text-3xl sm:text-4xl font-serif font-bold tracking-tight">
-            {isHds ? `Derailer Profile: ${report.careerArchetype}` : `Career Profile: ${report.careerArchetype}`}
+            {report.assessmentType === 'BELBIN'
+              ? `Team Contribution: ${report.careerArchetype}`
+              : report.assessmentType === 'MBTI'
+              ? `Cognitive Archetype: ${report.careerArchetype}`
+              : isHds
+              ? `Derailer Profile: ${report.careerArchetype}`
+              : `Career Profile: ${report.careerArchetype}`}
           </h1>
           <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
             {report.careerDescription}
@@ -180,7 +234,12 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
 
         {/* Quick Summary Gauge */}
         <div class="flex flex-col items-center bg-white/5 border border-white/10 p-6 rounded-2xl w-full md:w-auto min-w-[240px] text-center">
-          <div class={`text-5xl font-mono font-bold ${isHds ? 'text-rose-400' : 'text-teal-400'}`}>
+          <div class={`text-5xl font-mono font-bold ${
+            report.assessmentType === 'BELBIN' ? 'text-amber-400' :
+            report.assessmentType === 'MBTI' ? 'text-teal-400' :
+            report.assessmentType === 'ENNEAGRAM' ? 'text-violet-400' :
+            isHds ? 'text-rose-400' : 'text-teal-400'
+          }`}>
             {performance.decisionCoherence}%
           </div>
           <div class="text-xs font-mono text-slate-400 mt-1 uppercase tracking-wider">
@@ -199,7 +258,10 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
         <div class="lg:col-span-7 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-bold text-slate-800 font-sans tracking-tight">
-              {isHds ? "HDS Stress-Induced Derailers" : "HPI Primary Everyday Traits"}
+              {report.assessmentType === 'BELBIN' ? "Belbin High-Performance Team Contributions" :
+               report.assessmentType === 'MBTI' ? "MBTI Personality Preference Facets" :
+               report.assessmentType === 'ENNEAGRAM' ? "Enneagram Subconscious Core Drivers" :
+               isHds ? "HDS Stress-Induced Derailers" : "HPI Primary Everyday Traits"}
             </h2>
             <span class="text-xs font-mono text-slate-400">Click card for deep-dive analysis</span>
           </div>
@@ -213,7 +275,13 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
                   onClick={() => setSelectedScale(result)}
                   class={`p-5 rounded-2xl border transition-all duration-200 cursor-pointer bg-white ${
                     isSelected 
-                      ? isHds 
+                      ? report.assessmentType === 'BELBIN'
+                        ? 'border-amber-500 ring-1 ring-amber-500/20 shadow-md translate-x-1'
+                        : report.assessmentType === 'MBTI'
+                        ? 'border-teal-500 ring-1 ring-teal-500/20 shadow-md translate-x-1'
+                        : report.assessmentType === 'ENNEAGRAM'
+                        ? 'border-violet-500 ring-1 ring-violet-500/20 shadow-md translate-x-1'
+                        : isHds 
                         ? 'border-rose-500 ring-1 ring-rose-500/20 shadow-md translate-x-1' 
                         : 'border-teal-500 ring-1 ring-teal-500/20 shadow-md translate-x-1' 
                       : 'border-slate-200/60 shadow-sm hover:border-slate-300 hover:shadow'
@@ -224,7 +292,12 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
                       <h3 class="font-semibold text-slate-800 text-sm sm:text-base flex items-center gap-1.5">
                         {result.scale}
                         {isSelected && (
-                          <div class={`w-1.5 h-1.5 rounded-full animate-pulse ${isHds ? 'bg-rose-500' : 'bg-teal-500'}`} />
+                          <div class={`w-1.5 h-1.5 rounded-full animate-pulse ${
+                            report.assessmentType === 'BELBIN' ? 'bg-amber-500' :
+                            report.assessmentType === 'MBTI' ? 'bg-teal-500' :
+                            report.assessmentType === 'ENNEAGRAM' ? 'bg-violet-500' :
+                            isHds ? 'bg-rose-500' : 'bg-teal-500'
+                          }`} />
                         )}
                       </h3>
                       <p class="text-xs text-slate-400 font-mono mt-0.5">SCORE: {result.rawScore} / {result.maxScore}</p>
@@ -263,9 +336,17 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
               
               <div class="border-b border-slate-100 pb-4">
                 <div class="flex items-center gap-2 mb-1">
-                  <Award class={`w-5 h-5 ${isHds ? 'text-rose-600' : 'text-teal-600'}`} />
+                  <Award class={`w-5 h-5 ${
+                    report.assessmentType === 'BELBIN' ? 'text-amber-600' :
+                    report.assessmentType === 'MBTI' ? 'text-teal-600' :
+                    report.assessmentType === 'ENNEAGRAM' ? 'text-violet-600' :
+                    isHds ? 'text-rose-600' : 'text-teal-600'
+                  }`} />
                   <span class="text-2xs font-mono font-bold tracking-widest text-slate-400 uppercase">
-                    {isHds ? "Vulnerability Assessment" : "Primary Trait Profile"}
+                    {report.assessmentType === 'BELBIN' ? "Team Behavior Assessment" :
+                     report.assessmentType === 'MBTI' ? "Cognitive Preference Style" :
+                     report.assessmentType === 'ENNEAGRAM' ? "Subconscious Core Driver Profile" :
+                     isHds ? "Vulnerability Assessment" : "Primary Trait Profile"}
                   </span>
                 </div>
                 <h3 class="text-xl font-bold text-slate-800">{selectedScale.scale}</h3>
@@ -287,7 +368,12 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
                       </div>
                       <div class="w-full h-1.5 bg-slate-200/50 rounded-full overflow-hidden">
                         <div 
-                          class={`h-full rounded-full ${isHds ? 'bg-rose-500' : 'bg-slate-700'}`}
+                          class={`h-full rounded-full ${
+                            report.assessmentType === 'BELBIN' ? 'bg-amber-500' :
+                            report.assessmentType === 'MBTI' ? 'bg-teal-500' :
+                            report.assessmentType === 'ENNEAGRAM' ? 'bg-violet-500' :
+                            isHds ? 'bg-rose-500' : 'bg-slate-700'
+                          }`}
                           style={{ width: `${hic.percentage}%` }}
                         />
                       </div>
@@ -329,11 +415,17 @@ export default function ResultsDashboard({ report, onRestart }: ResultsDashboard
 
               {/* Business Impact block */}
               <div class={`rounded-2xl p-4 space-y-1.5 border ${
-                isHds 
-                  ? 'bg-rose-50/40 border-rose-100' 
-                  : 'bg-teal-50/40 border-teal-100'
+                report.assessmentType === 'BELBIN' ? 'bg-amber-50/40 border-amber-100' :
+                report.assessmentType === 'MBTI' ? 'bg-teal-50/40 border-teal-100' :
+                report.assessmentType === 'ENNEAGRAM' ? 'bg-violet-50/40 border-violet-100' :
+                isHds ? 'bg-rose-50/40 border-rose-100' : 'bg-teal-50/40 border-teal-100'
               }`}>
-                <span class={`text-2xs font-mono font-bold uppercase tracking-widest block ${isHds ? 'text-rose-700' : 'text-teal-700'}`}>
+                <span class={`text-2xs font-mono font-bold uppercase tracking-widest block ${
+                  report.assessmentType === 'BELBIN' ? 'text-amber-700' :
+                  report.assessmentType === 'MBTI' ? 'text-teal-700' :
+                  report.assessmentType === 'ENNEAGRAM' ? 'text-violet-700' :
+                  isHds ? 'text-rose-700' : 'text-teal-700'
+                }`}>
                   Business & Corporate Impact
                 </span>
                 <p class="text-xs text-slate-600 leading-relaxed font-serif italic">

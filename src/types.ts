@@ -160,8 +160,15 @@ export enum BelbinScale {
   COMPLETER_FINISHER = 'Completer Finisher (CF)'
 }
 
+export enum MbtiScale {
+  EI = 'Extraversion (E) vs Introversion (I)',
+  SN = 'Sensing (S) vs Intuition (N)',
+  TF = 'Thinking (T) vs Feeling (F)',
+  JP = 'Judging (J) vs Perceiving (P)'
+}
+
 export type HoganScale = HpiScale | HdsScale | MvpiScale;
-export type AllScale = HoganScale | NeopiScale | HexacoScale | SavilleScale | Pf16Scale | CpiScale | OpqScale | BirkmanScale | Facet5Scale | LuminaScale | EnneagramScale | BelbinScale;
+export type AllScale = HoganScale | NeopiScale | HexacoScale | SavilleScale | Pf16Scale | CpiScale | OpqScale | BirkmanScale | Facet5Scale | LuminaScale | EnneagramScale | BelbinScale | MbtiScale;
 
 export interface HpiStatement {
   id: number;
@@ -203,6 +210,14 @@ export interface BelbinStatement {
   scale: BelbinScale;
   subscale: string;
   setId: number; // e.g. 1 to 3
+}
+
+export interface MbtiStatement {
+  id: number;
+  text: string;
+  scale: MbtiScale;
+  subscale: string; // e.g. 'Social Preference', 'Information Processing', 'Decision Source', 'Action Plan Style'
+  reverseScored: boolean; // if false: high score means E, S, T, J. if true: high score means I, N, F, P
 }
 
 export interface UserResponse {
@@ -252,7 +267,7 @@ export interface PerformanceMetrics {
 }
 
 export interface FullAssessmentReport {
-  assessmentType: 'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM' | 'BELBIN';
+  assessmentType: 'HPI' | 'HDS' | 'MVPI' | 'NEOPI' | 'HEXACO' | 'SAVILLE' | 'PF16' | 'CPI' | 'OPQ32' | 'BIRKMAN' | 'FACET5' | 'LUMINA' | 'ENNEAGRAM' | 'BELBIN' | 'MBTI';
   timestamp: number;
   responses: UserResponse[];
   scaleResults: ScaleResult[];
