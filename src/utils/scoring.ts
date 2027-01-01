@@ -80,7 +80,7 @@ const HPI_SCALE_PROFILES: Record<HpiScale, {
       impact: "Ideal for cross-functional product management, technical sales, and standard client relations."
     },
     high: {
-      desc: "Gregarious, energetic, and expressive. Loves being the center of attention, speaks spontaneously, and builds a massive professional network easily.",
+      desc: "Gregarious, energetic, and expressive. Comfortable as the center of attention, speaks spontaneously, and builds a large professional network.",
       strengths: ["Enthusiastic and expressive", "Master networker", "Excellent brand ambassador"],
       challenges: ["Easily distracted by socializing", "May dominate verbal spaces", "Can struggle to work in isolation"],
       impact: "Outstanding for enterprise sales, media relations, event management, recruiting, and inspirational leadership."
@@ -120,7 +120,7 @@ const HPI_SCALE_PROFILES: Record<HpiScale, {
       impact: "Highly suited for product management, software engineering, and general operational leads."
     },
     high: {
-      desc: "Meticulous, detail-oriented, and highly compliant. Values absolute predictability, strict standards, and unwavering adherence to established guidelines.",
+      desc: "Methodical, detail-oriented, and rule-following. Prefers predictability, clear standards, and adherence to established guidelines.",
       strengths: ["Flawless detail capture", "Uncompromising safety & compliance", "Extremely reliable and organized"],
       challenges: ["Can get bogged down in minutiae", "Inflexible to sudden changes", "Requires clear guidelines before acting"],
       impact: "Paramount for finance auditing, software QA, aerospace/medical engineering, and regulatory legal positions."
@@ -161,7 +161,7 @@ const HPI_SCALE_PROFILES: Record<HpiScale, {
     },
     high: {
       desc: "Deeply committed to continuous education, research, and documentation. Valuing books, whitepapers, certifications, and advanced mathematical or data modeling.",
-      strengths: ["Maintains absolute cutting-edge knowledge", "Incredible reference point for research", "Produces flawless technical documentation"],
+      strengths: ["Keeps current with domain knowledge", "Strong reference for research", "Produces thorough technical documentation"],
       challenges: ["Can over-research before acting", "May value credentials over raw output", "Can seem overly academic"],
       impact: "Exceptional for academic research, high-complexity systems architecture, technical copywriting, and specialized knowledge roles."
     }
@@ -197,7 +197,7 @@ const HDS_SCALE_PROFILES: Record<HdsScale, {
   [HdsScale.SKEPTICAL]: {
     low: {
       desc: "Highly trusting and optimistic. However, can be overly naive, easily misled, or slow to recognize competitive politics.",
-      strengths: ["Deeply trusting and cooperative", "Always expects the best from others", "Maintains absolute goodwill"],
+      strengths: ["Trusting and cooperative", "Expects good intent from others", "Maintains steady goodwill"],
       challenges: ["Can be politically naive", "Slow to spot hidden agendas", "Vulnerable to manipulation"],
       impact: "Creates wonderful harmony, but is ill-suited for heavy political negotiations or competitive threat detection."
     },
@@ -228,8 +228,8 @@ const HDS_SCALE_PROFILES: Record<HdsScale, {
       impact: "A safe pair of hands for product management and operational leadership."
     },
     high: {
-      desc: "Overly risk-averse, fearful of failure, and slow to make decisions under stress. Tends to choke or delay until absolute data is gathered, avoiding spotlight roles.",
-      strengths: ["Exceptional risk-mitigation", "Ensures pristine compliance", "Meticulous safety check"],
+      desc: "Risk-averse, cautious about failure, and slow to decide under stress. Tends to delay until complete data is gathered and avoids visible roles.",
+      strengths: ["Strong risk mitigation", "Consistent compliance", "Thorough safety checks"],
       challenges: ["Extremely slow to act under pressure", "Terrified of making mistakes", "Reluctant to take charge"],
       impact: "Can lead to analysis paralysis. Impedes execution speed in dynamic market sectors."
     }
@@ -291,7 +291,7 @@ const HDS_SCALE_PROFILES: Record<HdsScale, {
       desc: "Arrogant, overconfident, and defensive. Feels entitled to rapid advancement, dominates discussions, and refuses to admit mistakes or apologize under pressure.",
       strengths: ["Formidable executive presence", "Unshakable self-confidence", "Fearless strategic command"],
       challenges: ["Extremely defensive when challenged", "Incapable of admitting errors", "Perceived as arrogant or entitled"],
-      impact: "Can alienate subordinates and ignore fatal warning signs due to supreme overconfidence."
+      impact: "Can alienate colleagues and overlook warning signs due to overconfidence."
     }
   },
   [HdsScale.MISCHIEVOUS]: {
@@ -319,7 +319,7 @@ const HDS_SCALE_PROFILES: Record<HdsScale, {
       desc: "Modest, understated, and quiet. However, can be seen as boring, uninspiring, or difficult to notice in giant corporate settings.",
       strengths: ["Extremely quiet and focused", "Lets results speak for themselves", "Low-maintenance contributor"],
       challenges: ["Fails to inspire teams", "Goes unnoticed in crowds", "Sparsely communicates successes"],
-      impact: "Delivers deep focus, but lacks the theater required for high-stakes brand advocacy."
+      impact: "Supports deep focus, with less fit for public-facing brand advocacy."
     },
     moderate: {
       desc: "Engaging and communicative. Presents with appropriate energy and builds crisp professional engagement.",
@@ -368,7 +368,7 @@ const HDS_SCALE_PROFILES: Record<HdsScale, {
       impact: "Ideal for typical engineering leads, product delivery managers, and operational directors."
     },
     high: {
-      desc: "Perfectionistic, micro-managing, and demanding. Incapable of delegating high-stakes tasks, pickily criticizing minor flaws, and choking team velocity.",
+      desc: "Perfectionistic, closely supervising, and demanding. Hesitates to delegate key tasks, focuses on minor flaws, and slows team pace.",
       strengths: ["Prisitine QA and detailing", "Uncompromising quality control", "Flawless document audits"],
       challenges: ["Stifles subordinate autonomy", "Micro-manages daily workflows", "Chokes delivery speed"],
       impact: "High risk of bottlenecking operations. Demoralizes staff through constant picky critiques."
@@ -434,7 +434,7 @@ const MVPI_SCALE_PROFILES: Record<MvpiScale, {
       impact: "Well-suited for standard business and product development roles."
     },
     high: {
-      desc: "Placing massive value on artistic expression, branding, style, and beautiful office designs.",
+      desc: "Places high value on artistic expression, branding, style, and workspace design.",
       strengths: ["Superb creative vision", "Elevates organizational design standards", "Passionate about artistic expression"],
       challenges: ["Can over-index on aesthetics over utility", "Impatient with uninspired styles"],
       impact: "Paramount for product design, marketing, and brand identity leadership."
@@ -595,7 +595,7 @@ const MVPI_SCALE_PROFILES: Record<MvpiScale, {
     },
     high: {
       desc: "Placing maximum importance on job stability, long-term security, pensions, and predictable guidelines.",
-      strengths: ["Maintains absolute compliance", "Superb risk-mitigation", "Stable and predictable planner"],
+      strengths: ["Consistent compliance", "Strong risk mitigation", "Steady, predictable planner"],
       challenges: ["Anxious during rapid transformations", "Averse to experimental pivots"],
       impact: "Paramount for finance control, medical auditing, and high-safety fields."
     }
@@ -722,7 +722,7 @@ const NEOPI_SCALE_PROFILES: Record<NeopiScale, {
       impact: "Well-suited for standard software engineering and product management."
     },
     high: {
-      desc: "Meticulous, deeply disciplined, and highly achievement-oriented. Demands absolute order and planning.",
+      desc: "Methodical, disciplined, and achievement-oriented. Prefers clear order and structured planning.",
       strengths: ["Flawless detailing & quality", "Unwavering dependability", "Pushes hard for high achievements"],
       challenges: ["Can get bogged down in details", "Inflexible to sudden strategic pivots", "Micro-managing tendency"],
       impact: "Paramount for finance auditing, medicine, aerospace QA, and regulatory compliance."
@@ -737,7 +737,7 @@ const HEXACO_SCALE_PROFILES: Record<HexacoScale, {
 }> = {
   [HexacoScale.HONESTY_HUMILITY]: {
     low: {
-      desc: "Prone to seek status and personal gain, sometimes bypassing rules or flattering authority for leverage. Unafraid of high-stakes corporate competition.",
+      desc: "Tends to prioritize status and personal gain, occasionally bending rules or deferring to authority for leverage. Comfortable in competitive settings.",
       strengths: ["Highly ambitious and comfortable seeking leverage", "Resilient under tough corporate competition", "Pragmatic self-interest"],
       challenges: ["May compromise rules for leverage", "Can be perceived as self-serving or insincere", "Struggles with transparency"],
       impact: "Thrives in highly aggressive environments needing raw drive, but requires accountability guardrails to prevent exploitation."
@@ -829,7 +829,7 @@ const HEXACO_SCALE_PROFILES: Record<HexacoScale, {
       impact: "Ideal for software development, product management, and typical operations."
     },
     high: {
-      desc: "Meticulously organized, perfectionistic, and extremely diligent. Demands flawless order, double-checks work, and plans thoroughly.",
+      desc: "Organized, perfectionistic, and diligent. Prefers clear order, reviews work carefully, and plans ahead.",
       strengths: ["Uncompromising quality control", "Extremely organized and tidy", "High grit and project diligence"],
       challenges: ["Prone to micromanaging", "Inflexible to sudden strategic pivots", "Can get bogged down in microscopic details"],
       impact: "Paramount for finance auditing, software QA, biomedical engineering, and regulatory legal compliance."
@@ -876,10 +876,10 @@ const SAVILLE_SCALE_PROFILES: Record<SavilleScale, {
       impact: "A highly reliable problem-solver in product development, analytical consulting, and general operations."
     },
     high: {
-      desc: "Possesses an extraordinary fusion of deep, clinical analytics and expansive, imaginative creativity. Conceptualizes visionary strategies with ease.",
-      strengths: ["Brilliant conceptual problem-solving", "Deep data-heavy analytical capacity", "Designs highly disruptive strategic alternatives"],
-      challenges: ["Can design over-complex schemas", "May feel bored by routine or details", "Prone to endless conceptual speculation"],
-      impact: "Paramount for Chief Strategy Officers, disruptive R&D leaders, and architects of complex organizational transformation."
+      desc: "Combines structured analytical thinking with broad, imaginative ideas. Comfortable developing long-term strategies.",
+      strengths: ["Strong conceptual problem-solving", "Data-driven analytical capacity", "Develops alternative strategic options"],
+      challenges: ["Can design overly complex schemas", "May lose interest in routine details", "Can linger on conceptual discussion"],
+      impact: "Well suited for strategy leadership, R&D direction, and organizational transformation."
     }
   },
   [SavilleScale.INFLUENCE]: {
@@ -887,19 +887,19 @@ const SAVILLE_SCALE_PROFILES: Record<SavilleScale, {
       desc: "Soft-spoken, reserved, and quiet. Prefers deep listening and individual work to high-visibility public networking or command.",
       strengths: ["Unobtrusive, humble colleague", "Gives others space to lead", "Keeps focused on standalone tasks"],
       challenges: ["May struggle to pitch ideas successfully", "Reluctant to promote self or project accomplishments", "Can appear detached in public spaces"],
-      impact: "Suited for independent analysis and quiet engineering roles, but lacks high-stakes promotional leverage."
+      impact: "Suited for independent analysis and engineering roles, with less focus on promotional leadership."
     },
     moderate: {
-      desc: "Comfortable speaking up and leading groups when required, but balances outward influence with collaboration.",
+      desc: "Comfortable speaking up and leading groups when required, while balancing outward influence with collaboration.",
       strengths: ["Persuasive communicator", "Balanced team leader", "Pragmatic internal networker"],
-      challenges: ["May occasionally defer to strong voices in critical executive environments"],
-      impact: "Highly capable in general team management, business analysis, and mid-level organizational leadership."
+      challenges: ["May defer to louder voices in senior settings"],
+      impact: "Well suited for team management, business analysis, and mid-level leadership."
     },
     high: {
-      desc: "Highly assertive, charismatic, and inspiring. Exerts exceptional command over high-stakes executive pitches and aligns diverse teams effortlessly.",
-      strengths: ["Fearless, high-impact persuasive skills", "Commands boardroom attention", "Builds powerful, far-reaching strategic alliances"],
-      challenges: ["May dominate discussions excessively", "Can overshadow alternative peer viewpoints", "Prone to over-committing team resources"],
-      impact: "Superb for enterprise business development, public relations, executive fundraising, and visionary command roles."
+      desc: "Assertive, outgoing, and persuasive. Leads executive discussions confidently and aligns diverse groups.",
+      strengths: ["Direct, effective persuasion", "Commands room attention", "Builds broad working alliances"],
+      challenges: ["May dominate discussions", "Can overshadow peer viewpoints", "May over-commit team resources"],
+      impact: "Well suited for business development, public relations, fundraising, and senior leadership."
     }
   },
   [SavilleScale.ADAPTABILITY]: {
@@ -916,10 +916,10 @@ const SAVILLE_SCALE_PROFILES: Record<SavilleScale, {
       impact: "Highly suitable for cross-functional management and stable, collaborative environment roles."
     },
     high: {
-      desc: "Exceptionally resilient, empathetic, and flexible. Fosters profound psychological safety while navigating massive organizational turbulence.",
-      strengths: ["Outstanding emotional intelligence", "Extremely flexible under sudden pivots", "Fosters exceptional team alignment and support"],
-      challenges: ["May sacrifice strict rules for group comfort", "Can avoid necessary conflict", "May delay action to seek consensus"],
-      impact: "Crucial for change management, HR talent integration, mediator positions, and counseling functions."
+      desc: "Resilient, empathetic, and flexible. Supports psychological safety while managing significant organizational change.",
+      strengths: ["Strong interpersonal awareness", "Flexible during sudden pivots", "Supports team alignment"],
+      challenges: ["May soften rules for group comfort", "Can avoid necessary conflict", "May delay action to seek consensus"],
+      impact: "Well suited for change management, HR integration, mediation, and coaching."
     }
   },
   [SavilleScale.DELIVERY]: {
@@ -936,10 +936,10 @@ const SAVILLE_SCALE_PROFILES: Record<SavilleScale, {
       impact: "Perfect for software engineering, project management, and typical professional services."
     },
     high: {
-      desc: "Meticulously structured, highly disciplined, and relentlessly driven. Demands flawless quality control and works untiringly to beat deadlines.",
-      strengths: ["Uncompromising project execution", "Surgical planning and logistical control", "Incredible grit and high-volume delivery output"],
-      challenges: ["Prone to micromanaging peers", "Can resist sudden, fluid tactical pivots", "Risk of personal burnout due to perfectionism"],
-      impact: "Paramount for complex program directors, operations control, financial audits, and safety compliance leaders."
+      desc: "Structured, disciplined, and goal-driven. Holds high quality standards and works steadily to meet deadlines.",
+      strengths: ["Consistent project execution", "Careful planning and logistical control", "Reliable delivery volume"],
+      challenges: ["May micromanage peers", "Can resist sudden tactical pivots", "Risk of fatigue from perfectionism"],
+      impact: "Well suited for program directors, operations control, financial audit, and safety compliance."
     }
   }
 };
@@ -961,8 +961,8 @@ const PF16_SCALE_PROFILES: Record<Pf16Scale, {
   },
   [Pf16Scale.C]: {
     low: { desc: "Emotionally reactive and sensitive.", strengths: ["High empathy", "Receptive to urgency"], challenges: ["Easily stressed by setbacks", "Mood swings under pressure"], impact: "Saves energy on low-stakes jobs, but needs support in crises." },
-    moderate: { desc: "Resilient and emotionally stable under standard workload.", strengths: ["Handles normal work stress", "Calm and composed"], challenges: ["May stress in massive emergencies"], impact: "Adaptable for general office environments." },
-    high: { desc: "Extremely stable, mature, and unruffled.", strengths: ["Superb composure in crises", "Steady confidence"], challenges: ["May ignore emotional details of others", "Can appear detached"], impact: "Paramount for emergency response and leadership." }
+    moderate: { desc: "Resilient and emotionally stable under standard workload.", strengths: ["Handles normal work stress", "Calm and composed"], challenges: ["May feel strain in major emergencies"], impact: "Adaptable for general office environments." },
+    high: { desc: "Stable, mature, and calm under pressure.", strengths: ["Strong composure in crises", "Steady confidence"], challenges: ["May miss emotional cues in others", "Can appear detached"], impact: "Well suited for emergency response and leadership." }
   },
   [Pf16Scale.E]: {
     low: { desc: "Cooperative, deferential, and accommodating.", strengths: ["Exceptional teammate", "Avoids ego conflict"], challenges: ["Hesitates to express views", "Can be taken advantage of"], impact: "Great for supportive team roles." },
@@ -1002,7 +1002,7 @@ const PF16_SCALE_PROFILES: Record<Pf16Scale, {
   [Pf16Scale.N]: {
     low: { desc: "Forthright, open, and genuine.", strengths: ["Completely transparent", "Builds fast trust"], challenges: ["Can be overly blunt", "Lacks strategic discretion"], impact: "Great for open, direct team communications." },
     moderate: { desc: "Balanced transparency and discretion.", strengths: ["Tactful and honest", "Discreet when needed"], challenges: ["May struggle to find the precise balance"], impact: "Perfect for core management." },
-    high: { desc: "Private, discreet, and politically savvy.", strengths: ["Superb confidentiality", "Tactful diplomat"], challenges: ["May seem secretive", "Reluctant to share ideas"], impact: "Excellent for HR, sensitive diplomacy, and C-Suite." }
+    high: { desc: "Private, discreet, and politically aware.", strengths: ["Strong confidentiality", "Tactful communicator"], challenges: ["May seem secretive", "Reluctant to share ideas"], impact: "Well suited for HR, sensitive diplomacy, and senior leadership." }
   },
   [Pf16Scale.O]: {
     low: { desc: "Self-assured, secure, and resilient.", strengths: ["Unshaken self-confidence", "Bounces back quickly"], challenges: ["May dismiss valid critique", "Can appear self-satisfied"], impact: "Excellent for high-pressure sales." },
@@ -1022,7 +1022,7 @@ const PF16_SCALE_PROFILES: Record<Pf16Scale, {
   [Pf16Scale.Q3]: {
     low: { desc: "Tolerant of disorder and spontaneous.", strengths: ["Highly adaptable", "Works fine in mess"], challenges: ["Lacks organized timelines", "Fails compliance checks"], impact: "Great for quick, dynamic startup tasks." },
     moderate: { desc: "Good self-discipline and order.", strengths: ["Organized and dependable", "Maintains quality"], challenges: ["May struggle in severe operational chaos"], impact: "Highly suited for product delivery." },
-    high: { desc: "Perfectionist, meticulous, and disciplined.", strengths: ["Exceptional standards", "Flawless planning"], challenges: ["Prone to analysis paralysis", "Overly demanding of peers"], impact: "Paramount for quality assurance and compliance auditing." }
+    high: { desc: "Perfectionistic, orderly, and disciplined.", strengths: ["High quality standards", "Thorough planning"], challenges: ["Prone to analysis paralysis", "Demanding of peers"], impact: "Well suited for quality assurance and compliance auditing." }
   },
   [Pf16Scale.Q4]: {
     low: { desc: "Relaxed, patient, and tranquil.", strengths: ["Deep composure", "Extremely patient with others"], challenges: ["May lack drive or urgency", "Complacent with deadlines"], impact: "Perfect for long-term supportive functions." },
@@ -1048,17 +1048,17 @@ const CPI_SCALE_PROFILES: Record<CpiScale, {
   },
   [CpiScale.SY]: {
     low: { desc: "Introverted, reserved, and quiet.", strengths: ["Works beautifully on solo deep tasks", "Low social noise"], challenges: ["Can seem distant or unapproachable", "Dislikes high-contact roles"], impact: "Suited for independent engineering or research." },
-    moderate: { desc: "Balanced social participation.", strengths: ["Collaborates well", "Values quiet execution time"], challenges: ["Takes time to warm up in massive crowds"], impact: "Versatile across standard business units." },
-    high: { desc: "Highly outgoing, friendly, and gregarious.", strengths: ["Fosters wonderful client relationships", "Outstanding team alignment", "Quick icebreaker"], challenges: ["Can get easily distracted by talking", "Dislikes solitary tasks"], impact: "Exceptional for client engagement, sales, and community management." }
+    moderate: { desc: "Balanced social participation.", strengths: ["Collaborates well", "Values quiet execution time"], challenges: ["Takes time to warm up in large crowds"], impact: "Versatile across standard business units." },
+    high: { desc: "Outgoing, friendly, and gregarious.", strengths: ["Builds strong client relationships", "Supports team alignment", "Quick icebreaker"], challenges: ["Can get distracted by conversation", "Dislikes solitary tasks"], impact: "Well suited for client engagement, sales, and community management." }
   },
   [CpiScale.SP]: {
-    low: { desc: "Low-key, quiet, and modest in groups.", strengths: ["Prefers quiet observation", "Doesn't demand spotlight"], challenges: ["May get ignored in board meetings", "Struggles with self-promotion"], impact: "Perfect for analytical and back-office setups." },
-    moderate: { desc: "Balanced composure and expressiveness.", strengths: ["Engaging when prepared", "Polite and self-assured"], challenges: ["Can hold back under intimidating scrutiny"], impact: "Suitable for balanced professional environments." },
-    high: { desc: "Expressive, witty, vivacious, and socially poised.", strengths: ["Commands a room instantly", "Outstanding public speaking", "Engaging and memorable style"], challenges: ["May overshadow quieter colleagues", "Can seem overly dramatic"], impact: "Vital for presentations, pitching to investors, and PR." }
+    low: { desc: "Low-key, quiet, and modest in groups.", strengths: ["Prefers quiet observation", "Does not seek the spotlight"], challenges: ["May be overlooked in meetings", "Struggles with self-promotion"], impact: "Well suited for analytical and back-office roles." },
+    moderate: { desc: "Balanced composure and expressiveness.", strengths: ["Engaging when prepared", "Polite and self-assured"], challenges: ["Can hold back under heavy scrutiny"], impact: "Suitable for balanced professional environments." },
+    high: { desc: "Expressive, witty, and socially poised.", strengths: ["Holds room attention", "Strong public speaking", "Clear, engaging style"], challenges: ["May overshadow quieter colleagues", "Can appear dramatic"], impact: "Well suited for presentations, pitching, and PR." }
   },
   [CpiScale.SA]: {
-    low: { desc: "Self-critical, insecure, and prone to doubt.", strengths: ["Highly receptive to correction", "Extremely reflective"], challenges: ["Vulnerable to feedback", "Struggles to make bold decisions"], impact: "Needs a supportive environment to flourish." },
-    moderate: { desc: "Maintains healthy self-confidence and critique.", strengths: ["Learns from mistakes", "Stable self-concept"], challenges: ["May hesitate in severe high-stakes crises"], impact: "Solid for core business duties." },
+    low: { desc: "Self-critical, cautious, and prone to doubt.", strengths: ["Receptive to correction", "Reflective"], challenges: ["Sensitive to feedback", "Hesitates on bold decisions"], impact: "Works best in a supportive environment." },
+    moderate: { desc: "Healthy self-confidence and openness to critique.", strengths: ["Learns from mistakes", "Stable self-concept"], challenges: ["May hesitate in major crises"], impact: "Solid for core business duties." },
     high: { desc: "Self-assured, highly confident, and resilient.", strengths: ["Outstanding trust in own judgment", "Quick recovery from failure", "Low performance anxiety"], challenges: ["Can seem defensive when criticized", "Risk of ignoring valid alerts"], impact: "Suited for risky, high-stress roles." }
   },
   [CpiScale.IN]: {
@@ -1084,7 +1084,7 @@ const CPI_SCALE_PROFILES: Record<CpiScale, {
   [CpiScale.SC]: {
     low: { desc: "Impulsive, emotional, and expressive.", strengths: ["Lively and passionate", "Spontaneous idea generation"], challenges: ["Prone to temper flares", "Struggles to hide frustration"], impact: "Best in creative brainstorming or high-energy artistic arenas." },
     moderate: { desc: "Balanced self-regulation and passion.", strengths: ["Expresses irritation tactfully", "Maintains composure"], challenges: ["Can feel stress under prolonged irritation"], impact: "Good for normal professional environments." },
-    high: { desc: "Highly disciplined, level-headed, and stoic.", strengths: ["Incredible emotional control", "Imperturbable during crises", "Patient negotiator"], challenges: ["Can seem emotionally flat or robotic", "Suppresses stress to own detriment"], impact: "Invaluable for emergency operations, high-stakes diplomacy, and crisis management." }
+    high: { desc: "Disciplined, level-headed, and stoic.", strengths: ["Strong emotional control", "Steady during crises", "Patient negotiator"], challenges: ["Can seem emotionally flat", "May suppress stress"], impact: "Useful for emergency operations, diplomacy, and crisis management." }
   },
   [CpiScale.TO]: {
     low: { desc: "Opinionated and demanding of alignment.", strengths: ["Strong, clear ideological standards", "Unyielding values"], challenges: ["Impatient with differing backgrounds", "Creates friction with dissenters"], impact: "Best in highly uniform specialized groups." },
@@ -1104,7 +1104,7 @@ const CPI_SCALE_PROFILES: Record<CpiScale, {
   [CpiScale.WB]: {
     low: { desc: "Feels physically or emotionally drained.", strengths: ["Highly realistic about risks", "Alerts team to burnout"], challenges: ["Prone to fatigue or despair", "Struggles to stay motivated"], impact: "Requires rest or supportive environments to perform." },
     moderate: { desc: "Maintains standard mental vitality and health.", strengths: ["Copes with standard work volumes", "Optimistic"], challenges: ["Can feel fatigue during long overtimes"], impact: "Versatile across typical operational setups." },
-    high: { desc: "Highly energetic, vibrant, and optimistic.", strengths: ["Superb mental stamina", "Boosts overall team energy", "Highly resilient to stress"], challenges: ["May dismiss legitimate exhaustion in others", "Can take on too much work"], impact: "Essential for intense, high-stamina startup campaigns and turnarounds." }
+    high: { desc: "Energetic, upbeat, and optimistic.", strengths: ["Strong mental stamina", "Lifts team energy", "Resilient under stress"], challenges: ["May overlook fatigue in others", "Can over-commit"], impact: "Well suited for demanding launches and turnarounds." }
   },
   [CpiScale.AC]: {
     low: { desc: "Struggles to achieve in rigid conformist setups.", strengths: ["Seeks creative alternatives", "Dislikes robotic routines"], challenges: ["Fails to follow structured workflows", "Struggles under strict oversight"], impact: "Suited for independent agency operations." },
@@ -1119,12 +1119,12 @@ const CPI_SCALE_PROFILES: Record<CpiScale, {
   [CpiScale.IE]: {
     low: { desc: "Slower cognitive processing, easily overwhelmed.", strengths: ["Thorough and methodical checking", "Doesn't rush logic"], challenges: ["Struggles with rapid strategic shifts", "Hard to process mass data"], impact: "Best for quiet, paced environments." },
     moderate: { desc: "Balanced mental efficiency.", strengths: ["Processes typical business files smoothly", "Steady logic"], challenges: ["Takes time on extremely dense reports"], impact: "Capable across typical analytical positions." },
-    high: { desc: "Highly clear, intellectually fast, and organized.", strengths: ["Processes massive volumes of data in seconds", "Surgical logical analysis"], challenges: ["Can feel impatience with slower colleagues", "Overcomplicates simple matters"], impact: "Exceptional for strategic consulting, high-level analysis, and tech." }
+    high: { desc: "Clear, quick, and mentally organized.", strengths: ["Processes large volumes of data quickly", "Precise logical analysis"], challenges: ["Can be impatient with slower colleagues", "May overcomplicate simple matters"], impact: "Well suited for consulting, analysis, and engineering." }
   },
   [CpiScale.PY]: {
     low: { desc: "Focuses strictly on actions, ignoring motives.", strengths: ["Focuses on immediate work outcomes", "Low emotional noise"], challenges: ["Underestimates political team dynamics", "May miss subtle interpersonal plays"], impact: "Suited for purely technical or data-driven roles." },
     moderate: { desc: "Standard awareness of human psychology.", strengths: ["Observes team dynamics", "Empathetic teammate"], challenges: ["May miss complex double-meanings"], impact: "Versatile across general workplace environments." },
-    high: { desc: "Highly analytical of human motives and psychology.", strengths: ["Exceptional diplomat", "Reads between the lines flawlessly", "Decodes hidden team stress"], challenges: ["Can seem overly suspicious", "May over-interpret simple actions"], impact: "Invaluable for negotiation, senior leadership, HR, and mediation." }
+    high: { desc: "Analytical of human motives and behavior.", strengths: ["Effective diplomat", "Reads unspoken cues well", "Spots hidden team tension"], challenges: ["Can seem overly cautious", "May over-interpret simple actions"], impact: "Useful for negotiation, leadership, HR, and mediation." }
   },
   [CpiScale.FX]: {
     low: { desc: "Rigid, consistent, and values old ways.", strengths: ["Outstanding stability", "Preserves system integrity"], challenges: ["Resists sudden plan adjustments", "Struggles with quick shifts"], impact: "Essential for stable, safety-critical long-term operations." },
@@ -1155,13 +1155,13 @@ export const OPQ_SCALE_PROFILES: Record<string, {
   },
   "Feelings": {
     low: { desc: "Emotionally serious, highly realistic, and self-demanding.", strengths: ["Alert to operational risks", "Highly realistic"], challenges: ["Prone to worry under tight timelines", "May absorb stress easily"], impact: "Best in low-stress, steady work environments." },
-    moderate: { desc: "Stable emotional composure with normal empathy.", strengths: ["Keeps a level head", "Resilient under stress"], challenges: ["Can get occasionally stressed by massive setbacks"], impact: "Versatile across high-pressure environments." },
-    high: { desc: "Highly resilient, optimistic, calm, and poised.", strengths: ["Unshakeable confidence", "Maintains cheerful attitude", "Exceptional stress tolerance"], challenges: ["May overlook subtle warning signs", "Can appear overly relaxed"], impact: "Superb for high-crisis roles and turnarounds." }
+    moderate: { desc: "Stable emotional composure with typical empathy.", strengths: ["Keeps a level head", "Resilient under stress"], challenges: ["Can feel strained by major setbacks"], impact: "Versatile across demanding environments." },
+    high: { desc: "Resilient, optimistic, calm, and poised.", strengths: ["Steady confidence", "Maintains positive outlook", "High stress tolerance"], challenges: ["May overlook subtle warning signs", "Can appear relaxed under urgency"], impact: "Well suited for crisis response and turnarounds." }
   },
   "Dynamism": {
-    low: { desc: "Loose, adaptable, and prefers spontaneous flexibility.", strengths: ["Agile and creative", "Thrives in chaos"], challenges: ["May struggle with rigid compliance", "Inconsistent routines"], impact: "Excellent for highly fluid, creative workspaces." },
-    moderate: { desc: "Organized worker who respects schedules.", strengths: ["Systematic execution", "Punctual delivery"], challenges: ["May feel pressure under rapid chaos"], impact: "Perfect for core business delivery." },
-    high: { desc: "Extremely results-oriented, structured, and driven.", strengths: ["Flawless deadline execution", "Relentless target focus", "Perfect standard compliance"], challenges: ["Can be rigid under change", "Expects excessive speed from peers"], impact: "Crucial for project management and compliance." }
+    low: { desc: "Loose, adaptable, and prefers spontaneous flexibility.", strengths: ["Agile and creative", "Comfortable in ambiguity"], challenges: ["May struggle with rigid compliance", "Inconsistent routines"], impact: "Well suited for fluid, creative workspaces." },
+    moderate: { desc: "Organized worker who respects schedules.", strengths: ["Systematic execution", "Punctual delivery"], challenges: ["May feel pressure under sudden chaos"], impact: "Solid fit for core business delivery." },
+    high: { desc: "Results-oriented, structured, and driven.", strengths: ["Reliable deadline execution", "Strong target focus", "High compliance"], challenges: ["Can be rigid under change", "May expect faster pace from peers"], impact: "Well suited for project management and compliance." }
   }
 };
 
@@ -1210,7 +1210,7 @@ export const FACET5_SCALE_PROFILES: Record<string, {
   "Will": {
     low: { desc: "Highly accommodating, flexible, and prefers consensus. Readily adapts to others' decisions to maintain team harmony.", strengths: ["Excellent collaborator", "Brings low friction", "Values consensus"], challenges: ["May fail to assert important ideas", "Easily swayed by strong personalities"], impact: "Best in support, collaborative planning, and peer-led teams." },
     moderate: { desc: "Maintains a healthy balance between defending their beliefs and compromising for unity.", strengths: ["Flexible negotiator", "Cooperative but holds standards"], challenges: ["May hesitate under highly hostile debates"], impact: "Versatile across standard corporate teamwork environments." },
-    high: { desc: "Strong-willed, determined, and highly assertive. Relentlessly defends their opinions and drives their personal agenda.", strengths: ["Strong driving presence", "Unyielding under peer pressure", "Clear leadership voice"], challenges: ["Can be perceived as domineering or stubborn", "Might cause interpersonal friction"], impact: "Outstanding for executive direction, turnaround management, and high-stakes negotiation." }
+    high: { desc: "Strong-willed, determined, and assertive. Defends opinions firmly and drives personal priorities.", strengths: ["Strong presence", "Steady under peer pressure", "Clear leadership voice"], challenges: ["Can be perceived as domineering or stubborn", "May cause interpersonal friction"], impact: "Well suited for executive direction, turnarounds, and complex negotiation." }
   },
   "Energy": {
     low: { desc: "Quiet, reserved, and reflective. Prefers quiet solo focus and values deep thoughtful interaction over large social mixers.", strengths: ["Excellent independent focus", "Deep listener", "Low social distractibility"], challenges: ["May appear aloof or distant", "Hesitates to speak up in noisy groups"], impact: "Exceptional for technical research, complex programming, and back-office delivery." },
@@ -1254,7 +1254,7 @@ export const LUMINA_SCALE_PROFILES: Record<string, {
       impact: "Superb for client-facing functions, presentation delivery, and group-wide alignment."
     },
     balancedHigh: {
-      desc: "Demonstrates 'co-presence' of both Introversion and Extraversion. Highly adaptable; can comfortably lead high-energy verbal sessions, then seamlessly retreat to silent, detailed analytical review.",
+      desc: "Shows co-presence of both Introversion and Extraversion. Adaptable: can lead active verbal sessions, then shift comfortably to quiet analytical review.",
       strengths: ["Supreme situational communication", "Versatile social energy", "Comfortable in any setting"],
       challenges: ["May puzzle peers who cannot read their current mood state"],
       impact: "Outstanding for general management, leadership, and cross-functional facilitation."
@@ -1280,7 +1280,7 @@ export const LUMINA_SCALE_PROFILES: Record<string, {
       impact: "Outstanding for long-term strategic roadmapping, design labs, and creative direction."
     },
     balancedHigh: {
-      desc: "Demonstrates high co-presence in conceptual strategy and practical realism. Can seamlessly translate abstract, high-level corporate visions into concrete, step-by-step technical roadmaps.",
+      desc: "Shows high co-presence in conceptual strategy and practical realism. Translates abstract long-term visions into concrete, step-by-step plans.",
       strengths: ["Bridges visionary thinking with practical execution", "Excellent structural translation", "Pragmatic designer"],
       challenges: ["May take longer to decide due to processing both details and abstractions"],
       impact: "Superb for enterprise architecture, product management, and technical leadership."
@@ -1359,16 +1359,16 @@ export const ENNEAGRAM_SCALE_PROFILES: Record<EnneagramScale, {
       impact: "Best for highly fluid and agile environments that value speed over strict process conformance."
     },
     moderate: {
-      desc: "Pragmatic and balanced. Maintains a healthy level of process rigor and quality control without becoming excessively rigid or demanding absolute perfection.",
+      desc: "Pragmatic and balanced. Maintains reasonable process rigor and quality control without becoming rigid or perfectionistic.",
       strengths: ["Reliable quality standards", "Reasonable execution expectations"],
       challenges: ["May occasionally hesitate when standards conflict with speed"],
       impact: "Suitable for balanced operational roles and cross-functional product management."
     },
     high: {
-      desc: "Intensely detail-oriented, principled, and structured. Driven by a powerful internal voice to maintain meticulous standards, reform errors, and guarantee quality compliance. Highly vulnerable to micromanagement or project fatigue.",
-      strengths: ["Immaculate quality assurance", "Unyielding ethical and professional integrity", "Highly systematic planner"],
-      challenges: ["Prone to micromanagement or resentment of slower peers", "Rigidity when plans change unexpectedly"],
-      impact: "Exceptional for safety critical engineering, rigorous financial auditing, and high-stakes quality control pipelines."
+      desc: "Detail-oriented, principled, and structured. Focused on maintaining clear standards, catching errors, and keeping quality consistent. Can lean toward micromanagement or fatigue.",
+      strengths: ["High quality assurance", "Consistent ethical and professional integrity", "Systematic planner"],
+      challenges: ["Prone to micromanagement or impatience with slower peers", "Rigidity when plans change unexpectedly"],
+      impact: "Well suited for safety-critical engineering, financial auditing, and quality control."
     }
   },
   [EnneagramScale.TYPE_2]: {
@@ -1405,7 +1405,7 @@ export const ENNEAGRAM_SCALE_PROFILES: Record<EnneagramScale, {
       impact: "Good for general sales management, team leaders, and operational execution roles."
     },
     high: {
-      desc: "Intensely competitive, performance-driven, and status-conscious. Laser-focused on hitting ambitious benchmarks and presenting an image of flawless competence. High risk of burnout due to constant pressure to succeed.",
+      desc: "Competitive, performance-driven, and status-conscious. Focused on hitting ambitious benchmarks and projecting competence. Carries higher burnout risk under sustained pressure.",
       strengths: ["Exceptional goal accomplishment speed", "Highly professional personal branding", "Inspirational motivator"],
       challenges: ["Prone to extreme workaholism", "May mask critical project flaws to preserve a successful image"],
       impact: "Highly effective for startup scale-ups, top-line sales quotas, executive acceleration paths, and marketing."
@@ -1481,7 +1481,7 @@ export const ENNEAGRAM_SCALE_PROFILES: Record<EnneagramScale, {
     moderate: {
       desc: "Adaptably creative. Enjoys brainstorming and starting new initiatives, but possesses the necessary discipline to follow through and complete tasks.",
       strengths: ["Versatile project builder", "Balanced approach to innovation"],
-      challenges: ["Can feel slightly restless during exceptionally long, slow administrative cycles"],
+      challenges: ["Can feel restless during long, slow administrative cycles"],
       impact: "Ideal for full-stack product engineering, customer onboarding, and dynamic project roles."
     },
     high: {
@@ -1508,7 +1508,7 @@ export const ENNEAGRAM_SCALE_PROFILES: Record<EnneagramScale, {
       desc: "Intensely commanding, decisive, and protective. Takes charge of unstructured, chaotic, or weak-led situations immediately. Values direct, blunt, and honest confrontation, but can easily be perceived as domineering or aggressive.",
       strengths: ["Fearless decision-maker under extreme pressure", "Champions and protects their team fiercely", "Drives raw execution speed"],
       challenges: ["Can bypass standard corporate processes or override peers", "Low tolerance for perceived weakness or hesitation"],
-      impact: "Superb for high-stakes turnaround management, crisis resolution, and executive escalation paths."
+      impact: "Well suited for turnaround management, crisis resolution, and executive escalation."
     }
   },
   [EnneagramScale.TYPE_9]: {
@@ -1526,7 +1526,7 @@ export const ENNEAGRAM_SCALE_PROFILES: Record<EnneagramScale, {
     },
     high: {
       desc: "Deeply diplomatic, harmonizing, and conflict-averse. Natural mediator who builds broad consensus and keeps the team climate extremely calm. Prone to passive-aggressive procrastination or downplaying critical operational bottlenecks.",
-      strengths: ["Outstanding consensus builder and team mediator", "Maintains an exceptionally workplace climate", "Highly stable and patient under stress"],
+      strengths: ["Effective consensus builder and team mediator", "Maintains a calm workplace climate", "Stable and patient under stress"],
       challenges: ["Prone to avoiding critical, difficult operational confrontation", "May procrastinate on delivering negative reports"],
       impact: "Superb for partnership facilitation, long-term customer success, consensus-driven HR, and public relations."
     }
@@ -1573,7 +1573,7 @@ export const BELBIN_SCALE_PROFILES: Record<BelbinScale, {
     },
     high: {
       desc: "Extremely outgoing, enthusiastic, and curious. A master of identifying opportunities, building external networks, and bringing vital assets back to the team.",
-      strengths: ["Unbounded enthusiasm", "Excellent external brand ambassador", "Finds resources and opportunities effortlessly"],
+      strengths: ["High enthusiasm", "Strong external ambassador", "Finds resources and opportunities readily"],
       challenges: ["Can lose momentum once initial excitement fades", "Might over-promise on behalf of the team", "Can be easily distracted"],
       impact: "Superb for enterprise sales, public relations, strategic business development, and strategic partnerships."
     }
@@ -1633,7 +1633,7 @@ export const BELBIN_SCALE_PROFILES: Record<BelbinScale, {
     },
     high: {
       desc: "Dispassionate, objective, and analytical. Processes all angles thoroughly, remains insulated from emotional hype, and judges alternative strategies with extreme accuracy.",
-      strengths: ["Sober and highly discerning", "Spotless logic and strategic foresight", "Prevents catastrophic project failures"],
+      strengths: ["Sober and discerning", "Sound logic and strategic foresight", "Helps prevent major project failures"],
       challenges: ["Can act as a wet blanket on team morale", "May suffer from analysis paralysis", "Can seem uninspiring or overly skeptical"],
       impact: "Critical for risk management, strategic auditing, compliance, investment research, and long-term enterprise architecture."
     }
@@ -1653,7 +1653,7 @@ export const BELBIN_SCALE_PROFILES: Record<BelbinScale, {
     },
     high: {
       desc: "Co-operative, perceptive, and highly diplomatic. Listens deeply to team members, defuses hidden friction, and works tirelessly to support collective morale.",
-      strengths: ["Unmatched emotional intelligence", "Fosters absolute psychological safety", "Excellent active listener and bridge-builder"],
+      strengths: ["Strong interpersonal awareness", "Supports psychological safety", "Good active listener and bridge-builder"],
       challenges: ["May struggle with indecisiveness in crises", "Dislikes direct, constructive confrontation", "Can compromise efficiency for harmony"],
       impact: "Crucial for high-stress collaborative projects, human resources, organizational change, and relationship management."
     }
@@ -1673,9 +1673,9 @@ export const BELBIN_SCALE_PROFILES: Record<BelbinScale, {
     },
     high: {
       desc: "Practical, systematic, and highly efficient. Translates complex concepts or vague visions into step-by-step checklists, flowcharts, and operational systems.",
-      strengths: ["Absolute reliability and execution", "Brings order to complete chaos", "Thrives on turning ideas into action"],
+      strengths: ["Consistent reliability and execution", "Brings order to ambiguous work", "Turns ideas into action"],
       challenges: ["Can be inflexible in the face of sudden change", "Resistant to unproven or abstract theories", "Slow to alter established routines"],
-      impact: "Invaluable for operations directors, project management offices, system engineering, and logistics planning."
+      impact: "Useful for operations directors, project management offices, system engineering, and logistics planning."
     }
   },
   [BelbinScale.COMPLETER_FINISHER]: {
@@ -1780,7 +1780,7 @@ export const MBTI_SCALE_PROFILES: Record<MbtiScale, {
     },
     high: {
       desc: "Strong preference for Judging (J). Favors structure, detailed timelines, checklists, and prompt closure of goals.",
-      strengths: ["Highly organized and goal-driven execution", "Drafts pristine operational plans and meets deadlines", "Brings absolute order, clarity, and closure to projects"],
+      strengths: ["Organized and goal-driven execution", "Drafts clear operational plans and meets deadlines", "Brings order, clarity, and closure to projects"],
       challenges: ["Can feel highly anxious or rigid when plans are disrupted", "May rush decisions to seek premature closure"],
       impact: "Ideal for PMO directors, engineering launch coordinators, logistics planning, and operational command."
     }
@@ -2311,7 +2311,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
       recommendedRoles = ['VP of Public Relations', 'Human Resources Director', 'Customer Success Executive', 'Enterprise Relationship Lead'];
     } else if (adj > 70 && pru > 70 && amb > 70) {
       careerArchetype = 'The Enterprise Crisis Commander';
-      careerDescription = 'Unshakable, meticulous, and intensely goal-oriented. Thrives in highly regulated, high-pressure environments that require absolute operational integrity.';
+      careerDescription = 'Steady, thorough, and goal-oriented. Well suited for regulated, high-pressure environments that require strong operational integrity.';
       recommendedRoles = ['Chief Risk Officer', 'Director of Mission-Critical Operations', 'Fintech Compliance Director', 'Senior Hospital Administrator'];
     } else if (inq > 70 && lrn > 70 && amb > 65) {
       careerArchetype = 'The Strategic Visionary';
@@ -2349,7 +2349,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
         recommendedRoles = ['Director of People Experience', 'Team Health Coach', 'HR Generalist'];
       } else if (highest.scale === HpiScale.PRUDENCE) {
         careerArchetype = 'The Precision Specialist';
-        careerDescription = 'Ensures flawless standards, risk mitigation, and pristine task tracking.';
+        careerDescription = 'Maintains high standards, risk mitigation, and thorough task tracking.';
         recommendedRoles = ['Financial Comptroller', 'QA Engineering Lead', 'Security Officer'];
       } else if (highest.scale === HpiScale.INQUISITIVE) {
         careerArchetype = 'The Solutions Architect';
@@ -2376,7 +2376,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
     const dut = scalePercentMap.get(HdsScale.DUTIFUL) || 50;
 
     careerArchetype = 'The Resilient Operator';
-    careerDescription = 'Extremely low risk of stress derailment. Keeps calm, communicates cooperatively, and stays highly objective under immense business pressure.';
+    careerDescription = 'Low risk of stress derailment. Keeps calm, communicates cooperatively, and stays objective under pressure.';
     recommendedRoles = ['Enterprise COO', 'Cross-functional Program Director', 'Critical Mission Lead'];
 
     if (exc > 70 && res > 70) {
@@ -2401,7 +2401,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
       recommendedRoles = ['High-Ticket Enterprise Sales Representative', 'Inspirational Brand Speaker', 'Outward Media Representative'];
     } else if (dil > 70 && bld > 70) {
       careerArchetype = 'The Dominant Controller';
-      careerDescription = 'Combines perfectionistic demands with supreme overconfidence. Micromanages team outcomes and rejects feedback aggressively, insisting their strategy is flawless.';
+      careerDescription = 'Combines perfectionistic demands with strong overconfidence. Closely monitors team outcomes and resists feedback, favoring their own approach.';
       recommendedRoles = ['Vanguard Project Director', 'Turnaround Execution Officer', 'Command General Specialist'];
     } else {
       // Pick highest derailer scale as indicator
@@ -2438,7 +2438,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
       recommendedRoles = ['Startup Founder', 'Head of Venture Sales', 'Commercial VP'];
     } else if (sci > 70 && sec > 70) {
       careerArchetype = 'The Empirical Auditor';
-      careerDescription = 'Driven by facts, scientific analysis, and absolute job stability and security.';
+      careerDescription = 'Driven by facts, scientific analysis, and clear job stability and security.';
       recommendedRoles = ['Lead Data Comptroller', 'Scientific Research Auditor', 'Medical Compliance Director'];
     } else if (hed > 70 && aes > 70) {
       careerArchetype = 'The Creative Hedonist';
@@ -2575,7 +2575,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
       const highest = scaleResults.reduce((max, r) => r.percentage > max.percentage ? r : max, scaleResults[0]);
       if (highest.scale === HexacoScale.HONESTY_HUMILITY) {
         careerArchetype = 'The Guardian of Trust';
-        careerDescription = 'Possesses extraordinary levels of sincerity, fair-mindedness, and greed avoidance. Ideal for roles demanding pristine ethical compliance.';
+        careerDescription = 'Shows high sincerity, fair-mindedness, and modesty. Well suited for roles demanding strong ethical compliance.';
         recommendedRoles = ['Elections Compliance Lead', 'Governance Coordinator', 'Whistleblower Liaison Officer'];
       } else if (highest.scale === HexacoScale.EMOTIONALITY) {
         careerArchetype = 'The Vigilant Risk-Mitigator';
@@ -2591,7 +2591,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
         recommendedRoles = ['Inter-department Mediator', 'Corporate Relations Lead', 'Chief Ombudsman'];
       } else if (highest.scale === HexacoScale.CONSCIENTIOUSNESS) {
         careerArchetype = 'The High-Grit Achiever';
-        careerDescription = 'Meticulously organized, perfectionistic, and extremely diligent. Focuses on error-free delivery of massive complex deliverables.';
+        careerDescription = 'Organized, detail-oriented, and diligent. Focuses on accurate delivery of complex deliverables.';
         recommendedRoles = ['Systems Integration Architect', 'Clinical Quality Director', 'Operations Comptroller'];
       } else {
         careerArchetype = 'The Curious Visionary';
@@ -2631,15 +2631,15 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
       recommendedRoles = ['Principal R&D Scholar', 'Lead Market Strategy Advisor', 'Senior Technology Architect'];
     } else if (inf > 70) {
       careerArchetype = 'The High-Impact Commander';
-      careerDescription = 'Possesses extraordinary boardroom command and persuasive impact. Aligns stakeholders and manages critical negotiations seamlessly.';
+      careerDescription = 'Shows strong executive presence and persuasive impact. Aligns stakeholders and manages negotiations directly.';
       recommendedRoles = ['Managing Partner', 'Commercial Key Account Director', 'Enterprise Sales VP'];
     } else if (ada > 70) {
       careerArchetype = 'The Change Ambassador';
-      careerDescription = 'Deeply calm and reassuring during rapid corporate restructuring. Highly flexible and empathetic in crisis resolution.';
+      careerDescription = 'Calm and reassuring during rapid organizational change. Flexible and empathetic in crisis resolution.';
       recommendedRoles = ['Employee Relations Director', 'Strategic Mediator', 'Crisis Operations Lead'];
     } else if (del > 70) {
       careerArchetype = 'The Execution Engine';
-      careerDescription = 'Demonstrates supreme diligence, administrative structure, and delivery drive. Executes complex workflows with absolute error-free precision.';
+      careerDescription = 'Shows strong diligence, administrative structure, and delivery focus. Executes complex workflows with high precision.';
       recommendedRoles = ['Operations Comptroller', 'Lead Quality Control Engineer', 'Technical Program Manager'];
     }
   } else if (isPf16) {
@@ -2666,7 +2666,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
 
     if (g > 70 && q3 > 70 && b > 70) {
       careerArchetype = 'The Precision Analyst';
-      careerDescription = 'Highly logical, rule-conscious, and perfectionistic. Designs exceptionally structured systems and executes with analytical rigor.';
+      careerDescription = 'Logical, rule-conscious, and detail-oriented. Designs structured systems and executes with analytical rigor.';
       recommendedRoles = ['Senior Systems Engineer', 'Financial Audit Specialist', 'Operations Research Lead'];
     } else if (a > 70 && h > 70 && f > 70) {
       careerArchetype = 'The High-Energy Ambassador';
@@ -2682,7 +2682,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
       recommendedRoles = ['Disruptive Startup Founder', 'Vanguard Venture Lead', 'Strategic Consultant'];
     } else if (g > 70) {
       careerArchetype = 'The Conscientious Organizer';
-      careerDescription = 'Highly rule-conscious and meticulous. Standardizes workflows and ensures absolute regulatory or project compliance.';
+      careerDescription = 'Rule-conscious and thorough. Standardizes workflows and maintains consistent regulatory or project compliance.';
       recommendedRoles = ['Quality Control Director', 'Compliance Manager', 'Project Supervisor'];
     } else if (b > 70) {
       careerArchetype = 'The Intellectual Problem-Solver';
@@ -2729,7 +2729,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
       recommendedRoles = ['Chief People Officer', 'VP of Diversity & Inclusion', 'Employee Relations Consultant'];
     } else if (rePercent > 70 && soPercent > 70 && scPercent > 70) {
       careerArchetype = 'The Operational Anchor';
-      careerDescription = 'High responsibility, socialization, and self-control. Operates with absolute dependability, integrity, and compliance inside structured environments.';
+      careerDescription = 'High responsibility, socialization, and self-control. Operates dependably and consistently inside structured environments.';
       recommendedRoles = ['Chief Compliance Officer', 'Director of Operations', 'Risk and Security Comptroller'];
     } else if (inPercent > 70 && aiPercent > 70 && fxPercent > 70) {
       careerArchetype = 'The Agile Innovator';
@@ -2795,7 +2795,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
     if (highest) {
       if (highest.scale === EnneagramScale.TYPE_1) {
         careerArchetype = 'The Quality Crusader (Type 1)';
-        careerDescription = 'Meticulously structured, principled, and driven by high standards. Ensures pristine process execution and ethical alignment across projects.';
+        careerDescription = 'Structured, principled, and driven by clear standards. Maintains consistent process execution and ethical alignment across projects.';
         recommendedRoles = ['Director of Quality Assurance', 'Process Auditor', 'Risk & Compliance Manager'];
       } else if (highest.scale === EnneagramScale.TYPE_2) {
         careerArchetype = 'The Supportive Mentor (Type 2)';
@@ -2878,7 +2878,7 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
         recommendedRoles = ['Director of Logistics', 'Operations PMO Chief', 'Systems Implementation Lead'];
       } else {
         careerArchetype = 'The Quality Guardian (Completer Finisher)';
-        careerDescription = 'Conscientious, painstaking, and precise. Driven by extreme quality standards to search out tiny errors, double-check all technical details, and guarantee flawless project delivery.';
+        careerDescription = 'Conscientious, thorough, and precise. Holds high quality standards, catches small errors, and reviews technical details before delivery.';
         recommendedRoles = ['Senior QA Manager', 'Software Release Controller', 'Technical Compliance Specialist'];
       }
     } else {
@@ -2947,37 +2947,37 @@ export function calculateScores(responses: UserResponse[], assessmentType: 'HPI'
       },
       ESFP: {
         name: "The Spontaneous Connector (ESFP)",
-        desc: "Enthusiastic, cooperative, and fun-loving. You bring vibrant energy to team environments and excel at active communication and engagement.",
+        desc: "Enthusiastic, cooperative, and sociable. Brings steady energy to team environments and works well through direct communication.",
         roles: ["Public Relations Lead", "Event Manager", "Community Facilitator", "Customer Relationship Specialist"]
       },
       ENFP: {
         name: "The Creative Champion (ENFP)",
-        desc: "Inspiring, imaginative, and warm. You see endless possibilities in people and ideas, acting as a powerful advocate for innovative change.",
+        desc: "Imaginative, expressive, and warm. Spots possibilities in people and ideas, and advocates for new approaches.",
         roles: ["Innovation Manager", "Venture Builder", "Brand Lead", "Marketing Strategist"]
       },
       ENTP: {
         name: "The Clever Innovator (ENTP)",
-        desc: "Innovative, strategic, and intellectually playful. You love brainstorming bold ideas, debating theories, and challenging standard rules.",
+        desc: "Inventive, strategic, and curious. Enjoys exploring bold ideas, debating theories, and challenging standard rules.",
         roles: ["Chief Innovation Officer", "Product Lead", "Management Consultant", "R&D Strategist"]
       },
       ESTJ: {
         name: "The Decisive Executive (ESTJ)",
-        desc: "Practical, realistic, and natural organizer. You excel at taking charge of chaotic situations and running projects with military precision.",
+        desc: "Practical, realistic, and organized. Steps up in ambiguous situations and runs projects with clear structure.",
         roles: ["Operations Lead", "General Manager", "Compliance Officer", "Program Manager"]
       },
       ESFJ: {
         name: "The Caring Facilitator (ESFJ)",
-        desc: "Warm, collaborative, and deeply organized. You excel at managing client relationships, building community, and harmonizing teams.",
+        desc: "Warm, collaborative, and organized. Effective at managing client relationships, building community, and coordinating teams.",
         roles: ["Customer Success Director", "Employee Relations Lead", "Account Manager", "Hospitality VP"]
       },
       ENFJ: {
         name: "The Charismatic Catalyst (ENFJ)",
-        desc: "Inspiring, empathetic, and natural leader. You are skilled at consensus-building, guiding personal development, and rallying teams.",
+        desc: "Empathetic, communicative, and organized. Skilled at building consensus, supporting development, and aligning teams.",
         roles: ["VP of Human Resources", "Agile Transformation Lead", "Chief People Officer", "Advocacy Director"]
       },
       ENTJ: {
         name: "The Strategic Commander (ENTJ)",
-        desc: "Assertive, decisive, and natural planner. You focus on efficiency, scale, and high-level execution, driving massive transformation.",
+        desc: "Assertive, decisive, and structured. Focuses on efficiency, scale, and execution during organizational change.",
         roles: ["Chief Executive Officer", "Managing Director", "Management Consultant", "Turnaround Consultant"]
       }
     };
